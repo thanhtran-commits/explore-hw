@@ -1173,7 +1173,7 @@
         const full = () => { s.innerHTML = chunkHtml(c.full, fullChunk(c.chunk)); };
         const short = () => { s.innerHTML = chunkHtml(c.short, c.chunk); const m = s.querySelector(".hl"); if (m) m.classList.add("m"); };
         /* the full form first, then the buddies merge (He is → He's) */
-        play = async () => { full(); await Audio_.speak(c.full, c.who || "narrator"); if (my !== tok) return; await sleep(200); if (my !== tok) return; short(); await Audio_.speak(c.short, c.who || "narrator"); };
+        play = async () => { full(); await Audio_.speak(c.full, c.who || "narrator"); if (my !== tok || c.short === c.full) return; await sleep(200); if (my !== tok) return; short(); await Audio_.speak(c.short, c.who || "narrator"); };   /* no short form (G1 "He is big.") → said once */
         spk.onclick = () => P0.play(spk, play);
         full();
         lines.append(h("div", { class: "st-line" }, spk, s));
@@ -1290,8 +1290,10 @@
   }
 
   /* ---------- speaking checks used by ANSWER: BE + every food (+ verb), or the short answer ---------- */
-  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/ };
-  const PRON = { he: "He's", she: "She's", i: "I'm" };
+  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, it: /\bit ?'?s\b|\bit is\b|\bits\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/ };
+  const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" };
+  /* adjective words (G1: big, tall…) have no -ing verb: the model sentence uses the full form "He is big." (as the G1 slides) */
+  const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" };
   function judgeSentence(alts, subj, foods, verbs) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
@@ -1721,10 +1723,10 @@
     };
     const items = shuffle(step.items).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
     const join = (fs) => fs.map((f) => L.words[f].label).join(" and ");
-    const vOf = (f) => L.words[f].verb || "eating";
+    const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");   /* adj: "He is big." — no verb */
     /* parts: one sentence per verb — "She's eating rice. She's drinking milk." (same verb → one sentence with "and") */
     const partsOf = (it) => it.parts || [{ verb: it.verb || vOf(it.foods[0]), foods: it.foods }];
-    const model = (it) => it.short ? it.short : partsOf(it).map((p) => `${PRON[it.s]} ${p.verb} ${join(p.foods)}.`).join(" ");
+    const model = (it) => it.short ? it.short : partsOf(it).map((p) => p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`).join(" ");
     function paintPic(it) {
       pic.innerHTML = "";
       if (it.plate) {
@@ -1746,7 +1748,7 @@
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs) === "ok")) return true;
         return v === "verb" ? "Eating or drinking? Try again!" : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} is!` : `Say: No, ${it.s} isn't!`)
-          : v === "be" ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…`
+          : v === "be" ? (vOf(it.foods[0]) ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : "Look at the picture again. Try again!";
       },
       model, playModel: (it) => Audio_.speak(model(it), "narrator"),

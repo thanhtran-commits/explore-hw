@@ -1,6 +1,6 @@
 # EXPLORE Homework Web — Source of Truth
 *Bản gốc cho app homework EXPLORE. Mọi quyết định / thay đổi ghi vào đây, kèm ngày.*
-*Tạo: 2026-11-09 · Cập nhật: 2026-11-09 (CP4a — khối Grammar xong).*
+*Tạo: 2026-11-09 · Cập nhật: 2026-11-24 (nhánh `unit-g`: map Unit G + G1).*
 
 ---
 
@@ -128,7 +128,8 @@ Start → MAP → [VOCAB] Watch → Explore → Practice ×2 → Ôn lại từ
 | 8e | Phần thưởng: dấu chặng, chọn món, con phố, hộ chiếu | ✅ 2026-11-18 |
 | 8f | Giao diện v4 (dịu mắt) + v5 (tỉ lệ kiểu Duolingo ABC) | ✅ 2026-11-23 — đang chạy thử ở `/preview/` (build 20261123082031), Thanh duyệt "ok rồi". Trang chính vẫn là bản v3 + phần thưởng |
 | 9 | Unit H (thử nghiệm quy trình làm unit) | 🔄 2026-11-24 — map đã chốt (xem HANDOVER.md), 5 file slide ở `explore-unit-h/` (cạnh repo); ✅ đã tách hình thô → `explore-unit-h/_extract/` (599 hình + contact sheet); 🔄 H1 đã viết (`lessons/h1.js`, 42 hình `assets/h1/img/`), chưa có giọng thu / nền / phần thưởng; bước kế: H2 |
-| 7 | Unit A → G, J, K… | Sau Unit H — dùng số token/thời gian thật của H để ước lượng |
+| 10 | Unit G (song song với H, nhánh `unit-g`) | 🔄 2026-11-24 — map G1–G5 đã duyệt (`explore-unit-g/MAP-UNIT-G.md`, mục 11); ✅ G1 xong trên nhánh `unit-g` (`lessons/g1.js`, 41 hình `assets/g1/img/`, audit `/preview/` 160 ảnh × 10 cỡ màn: 0 lỗi), chưa có giọng thu / nền / phần thưởng; bước kế: G2 |
+| 7 | Unit A → F, J, K… | Sau Unit H — dùng số token/thời gian thật của H (và G) để ước lượng |
 
 ## 7. Map I1 (bản 2)
 | Khối | Bước | Dạng bài | Nội dung |
@@ -142,6 +143,20 @@ Start → MAP → [VOCAB] Watch → Explore → Practice ×2 → Ôn lại từ
 | FL | Watch + Explore | Hỏi–đáp | Tony, Pat, Kim hỏi "What are you eating?" |
 | | P1 (L) | Kéo tên → người | Gương mặt mới (không dùng Bill/Tony/Sue/Pat) |
 | | P2 (S) | Kim hỏi → HV nói | he/she + 1–2 câu "you" |
+
+## 11. Map Unit G — Appearance & body (Thanh duyệt 2026-11-24)
+Bản đầy đủ: `explore-unit-g/MAP-UNIT-G.md` (cạnh repo). Cốt truyện: **tiệc sinh nhật bà Lan** — An đón khách theo 4 cặp trái nghĩa (slide G1 p.5–9):
+**Kai big / Bao small · Hana short / Yuna tall · Jin young / Mr. Ken old · Mei beautiful / Momo ugly (it)**. G3–G4: lắp robot (robot, gấu bông, quái vật). G5: túi quà + sổ khách.
+Luật: beautiful chỉ cho người · ugly chỉ *it* · short = thấp người · hair không số đếm / big-small · số đếm chỉ a/two · big/small đứng trước bộ phận · G1–G2 dùng dạng đầy đủ "He is …".
+Thanh chốt theo đề xuất: gán tính từ theo Ex1 (slide xác nhận) · G3 không có khối Let's Talk · G4 không dạy "Have you got…?" · gương mặt mới chọn sau khi xem hình.
+
+| Lesson | Vocab | Grammar | Let's Talk |
+|---|---|---|---|
+| **G1 (L&S)** ✅ | Watch → Explore (4 cặp trên cảnh cả nhóm) → *Who's at the door?* (nghe 1 từ → 1 trong 2 khách, cặp mới) → *Say it* → Recap | He / She / It is + tính từ → thẻ → *Seat the guests* (nghe "Number one. He is big." → bấm khách; 6 khách 5 ghế) → *Pick and say* (nói cả câu, nhận từ đúng khác `alsoOk`) | Is he/she/it …? → thẻ → *Find the secret guest* (2 cặp hỏi–đáp → 1 trong 4 khách) → *Answer Kim* (Yes, she is / No, it isn't; không nhận "Yes, she's") |
+| G2 (R&W) | đọc từ → hình · điền chữ thiếu · xếp chữ | đọc 2 câu → hình · ráp câu | chọn đuôi trả lời ngắn |
+| G3 (L&S) | bong bóng (one/two, arm/hand…) · One or two? | I've/He's/She's/It's got · nghe chọn thẻ · nhìn nói + "I've got…" về HV | — |
+| G4 (R&W) | khoanh chữ · xếp chữ · chữ cái đầu | big/small + bộ phận · đọc chọn hình · ráp a/two → big/small → bộ phận | Has it got…? → Yes, it has / No, it hasn't |
+| G5 (tổng hợp) | xếp Looks/Body · nghe 2 manh mối · điền chữ | Zoom out (nói) · đọc nối · sổ khách (điền từ) | Is / Has · Party board game (vỏ Race home) |
 
 ## 8. Hạn chế đã biết
 - **Micro:** bản web (explore-homework.dol.vn) dùng được micro thật — cần thử trên máy HV. Riêng **link claude.ai:** khung xem artifact không cho dùng micro → bài Say it tự chuyển sang chế độ "nói to rồi bấm Check". Nhận diện từ khoá chỉ chạy khi web được host riêng (CP6) hoặc mở file trên Chrome.
@@ -216,3 +231,9 @@ Start → MAP → [VOCAB] Watch → Explore → Practice ×2 → Ôn lại từ
 | 11-24 | Unit H · hình H1 | — | 42 webp `assets/h1/img/`: quần áo đặt tên `item-*` (không phải `cloth-*` như bản đề xuất — engine nhận `item-` là hình vật nền trong suốt); cảnh hộp ghép từ phòng trống + rương; thẻ `new-kid1…7` cắt từ ảnh nhóm, bạn bên cạnh làm mờ |
 | 11-24 | Engine (cả `/` và `/preview/`) | Từ vựng không có mp3 → im lặng; câu gợi ý cố định "eating" / "food" | Từ chưa thu giọng → đọc nhãn bằng TTS; `answer` nhận `alsoOk` + `moreLine`, câu nhắc dùng động từ của từ (`wearing`); `say` nhận `doneLine`. Unit I không đổi hành vi (I3/I5: câu nhắc nói "drinking" đúng món) |
 | 11-24 | Kiểm tra H1 (`tools/audit/run5.js`, Playwright 1.62 cài ngoài repo) | — | `/preview/` (v4+v5): 160 ảnh H1 × 10 cỡ màn, 0 lỗi; I1/I3/I5 sau khi sửa engine: 0 lỗi. Trang chính (v3): chỉ còn cảnh báo "sinks" (luật v5), I1 trên v3 báo y hệt → không phải lỗi của H1. Thẻ `new-kid*` cắt lại để bạn ở mép ảnh vẫn đứng giữa thẻ. `tools/audit/steps.json` thêm `h1` |
+| 11-24 | Unit G · nguồn | — | Sheet WHW EXPLORE tab Unit G + G1–G5 + chữ 5 handout (đọc qua connector). Tải về `explore-unit-g/src/L1/` (ngoài git): PPTX G1 (Canva, 53 trang) + 5 PDF (handout, thẻ Ex3/Ex5/Ex7, sơ đồ Ex6) + sticker Ex6. Connector Drive chỉ tải file ≤10 MB → file lớn tải bằng Chrome của Thanh (`drive.google.com/uc?export=download&id=…`, **từng file một** — mở link liên tiếp làm huỷ lượt trước). Slide G1 sạch, không vẽ sẵn đáp án |
+| 11-24 | Unit G · hình G1 | — | 41 webp `assets/g1/img/`, 0 ảnh gen: `scene-*` / `pair-*` (slide) · `kid-*` 12 người **chung một thước chiều cao** (Jin = 74; tall/short, big/small đúng giữa các thẻ) · `item-*` 8 hình từ: người của từ tô màu + người trái nghĩa mờ bên cạnh (nền trong suốt: quầy, recap, Say it) · `ph-*` cùng kiểu cặp nhưng đặt trên phòng tiệc làm mờ (thẻ ngữ pháp / hỏi–đáp / bài nói). Lý do `ph-*`: `/preview/` tự phóng ảnh `item-` theo nét vẽ (tràn ở tablet) và bài `answer` co ảnh nền trong suốt thành 1 chấm. 2 khách không tên từ sticker (`kid-jeans`, `kid-cream`) |
+| 11-24 | Unit G · G1 | Sắp có | **Xong (nhánh `unit-g`, chưa merge):** `lessons/g1.js` theo mục 11 + `g1.voice.js` rỗng (TTS). `catalog.js`: Unit G mở, G1 sẵn sàng, G2–G5 "Sắp có". `tools/audit/steps.json` thêm `g1` |
+| 11-24 | Engine (cả `/` và `/preview/`) | Bài nói chỉ có he/she/I; mọi câu mẫu có động từ "-ing"; thẻ chunks luôn đọc 2 lần (đầy đủ → rút gọn) | Thêm chủ ngữ **it** (`It is / It's`); từ có `adj: true` → câu mẫu dạng đầy đủ **"He is big."**, nhắc "Full sentence, please! He is…"; thẻ chunks có `full == short` → đọc 1 lần. Unit I/H không đổi hành vi (từ không có `adj`, thẻ luôn có dạng rút gọn khác) |
+| 11-24 | Kiểm tra G1 | — | `/preview/` (v4+v5): 160 ảnh × 10 cỡ màn, **0 lỗi**; chạy trọn mọi bài luyện (bấm đúng + micro giả lập: câu thiếu "is", "Yes, she's" bị từ chối, câu mẫu được nhận), 0 lỗi JS. Hồi quy I1/I3/I5/H1 trên `/preview/` (phone, laptop, tablet): 189 ảnh, 0 lỗi. Trang chính (v3): G1 + I1 chỉ còn cảnh báo "sinks" có sẵn (luật v5) |
+| 11-24 | Unit G · thời gian + token (đo riêng session G) | — | Map G (đọc sheet + handout) + tải/tách hình + G1: ~1 g 10 ph làm việc (13:33–14:15, 17:04–17:30, gồm lúc chờ tải file; không tính lúc Thanh tạm dừng). Ngữ cảnh session khi xong G1: ~425k token (con số tổng tích luỹ của cả session không đọc được từ app) |
