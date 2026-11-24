@@ -1,6 +1,6 @@
 # EXPLORE Homework Web — Source of Truth
 *Bản gốc cho app homework EXPLORE. Mọi quyết định / thay đổi ghi vào đây, kèm ngày.*
-*Tạo: 2026-11-09 · Cập nhật: 2026-11-24 (nhánh `unit-g`: map Unit G + G1).*
+*Tạo: 2026-11-09 · Cập nhật: 2026-11-24 (nhánh `unit-g`: map Unit G + G1 + G2).*
 
 ---
 
@@ -128,7 +128,7 @@ Start → MAP → [VOCAB] Watch → Explore → Practice ×2 → Ôn lại từ
 | 8e | Phần thưởng: dấu chặng, chọn món, con phố, hộ chiếu | ✅ 2026-11-18 |
 | 8f | Giao diện v4 (dịu mắt) + v5 (tỉ lệ kiểu Duolingo ABC) | ✅ 2026-11-23 — đang chạy thử ở `/preview/` (build 20261123082031), Thanh duyệt "ok rồi". Trang chính vẫn là bản v3 + phần thưởng |
 | 9 | Unit H (thử nghiệm quy trình làm unit) | 🔄 2026-11-24 — map đã chốt (xem HANDOVER.md), 5 file slide ở `explore-unit-h/` (cạnh repo); ✅ đã tách hình thô → `explore-unit-h/_extract/` (599 hình + contact sheet); 🔄 H1 đã viết (`lessons/h1.js`, 42 hình `assets/h1/img/`), chưa có giọng thu / nền / phần thưởng; bước kế: H2 |
-| 10 | Unit G (song song với H, nhánh `unit-g`) | 🔄 2026-11-24 — map G1–G5 đã duyệt (`explore-unit-g/MAP-UNIT-G.md`, mục 11); ✅ G1 xong trên nhánh `unit-g` (`lessons/g1.js`, 41 hình `assets/g1/img/`, audit `/preview/` 160 ảnh × 10 cỡ màn: 0 lỗi), chưa có giọng thu / nền / phần thưởng; bước kế: G2 |
+| 10 | Unit G (song song với H, nhánh `unit-g`) | 🔄 2026-11-24 — map G1–G5 đã duyệt (`explore-unit-g/MAP-UNIT-G.md`, mục 11); ✅ G1 xong trên nhánh `unit-g` (`lessons/g1.js`, 41 hình `assets/g1/img/`, audit `/preview/` 160 ảnh × 10 cỡ màn: 0 lỗi); ✅ G2 xong (`lessons/g2.js`, 29 hình `assets/g2/img/` + dùng lại hình G1, 150 ảnh × 10 cỡ màn: 0 lỗi); chưa có giọng thu / nền / phần thưởng; bước kế: G3 |
 | 7 | Unit A → F, J, K… | Sau Unit H — dùng số token/thời gian thật của H (và G) để ước lượng |
 
 ## 7. Map I1 (bản 2)
@@ -153,7 +153,7 @@ Thanh chốt theo đề xuất: gán tính từ theo Ex1 (slide xác nhận) · 
 | Lesson | Vocab | Grammar | Let's Talk |
 |---|---|---|---|
 | **G1 (L&S)** ✅ | Watch → Explore (4 cặp trên cảnh cả nhóm) → *Who's at the door?* (nghe 1 từ → 1 trong 2 khách, cặp mới) → *Say it* → Recap | He / She / It is + tính từ → thẻ → *Seat the guests* (nghe "Number one. He is big." → bấm khách; 6 khách 5 ghế) → *Pick and say* (nói cả câu, nhận từ đúng khác `alsoOk`) | Is he/she/it …? → thẻ → *Find the secret guest* (2 cặp hỏi–đáp → 1 trong 4 khách) → *Answer Kim* (Yes, she is / No, it isn't; không nhận "Yes, she's") |
-| G2 (R&W) | đọc từ → hình · điền chữ thiếu · xếp chữ | đọc 2 câu → hình · ráp câu | chọn đuôi trả lời ngắn |
+| **G2 (R&W)** ✅ | Watch đọc chữ theo cặp (hình G1) → Explore → *Read & match* (từ → 1 trong 3 hình; hình thứ 3 là người mà từ chắc chắn sai) → *Missing letters* (Ex4/Ex5) → *Mixed-up letters* (HW Ex1) → Recap | Watch câu (chữ hoa đầu câu, dấu chấm, "is") → thẻ → *Read and choose* (2 câu → 1 trong 3 người, Ex7 ghép lại để không trùng đáp án lớp và mỗi hình sai khác 1 điểm) → *Build the caption* (thẻ bẫy: chữ thường, thiếu dấu chấm, sai he/she/it) | thẻ hỏi–đáp → *Read and stick* (Ex9: câu hỏi + "Yes,"/"No," → chọn phần còn lại) |
 | G3 (L&S) | bong bóng (one/two, arm/hand…) · One or two? | I've/He's/She's/It's got · nghe chọn thẻ · nhìn nói + "I've got…" về HV | — |
 | G4 (R&W) | khoanh chữ · xếp chữ · chữ cái đầu | big/small + bộ phận · đọc chọn hình · ráp a/two → big/small → bộ phận | Has it got…? → Yes, it has / No, it hasn't |
 | G5 (tổng hợp) | xếp Looks/Body · nghe 2 manh mối · điền chữ | Zoom out (nói) · đọc nối · sổ khách (điền từ) | Is / Has · Party board game (vỏ Race home) |
@@ -237,3 +237,10 @@ Thanh chốt theo đề xuất: gán tính từ theo Ex1 (slide xác nhận) · 
 | 11-24 | Engine (cả `/` và `/preview/`) | Bài nói chỉ có he/she/I; mọi câu mẫu có động từ "-ing"; thẻ chunks luôn đọc 2 lần (đầy đủ → rút gọn) | Thêm chủ ngữ **it** (`It is / It's`); từ có `adj: true` → câu mẫu dạng đầy đủ **"He is big."**, nhắc "Full sentence, please! He is…"; thẻ chunks có `full == short` → đọc 1 lần. Unit I/H không đổi hành vi (từ không có `adj`, thẻ luôn có dạng rút gọn khác) |
 | 11-24 | Kiểm tra G1 | — | `/preview/` (v4+v5): 160 ảnh × 10 cỡ màn, **0 lỗi**; chạy trọn mọi bài luyện (bấm đúng + micro giả lập: câu thiếu "is", "Yes, she's" bị từ chối, câu mẫu được nhận), 0 lỗi JS. Hồi quy I1/I3/I5/H1 trên `/preview/` (phone, laptop, tablet): 189 ảnh, 0 lỗi. Trang chính (v3): G1 + I1 chỉ còn cảnh báo "sinks" có sẵn (luật v5) |
 | 11-24 | Unit G · thời gian + token (đo riêng session G) | — | Map G (đọc sheet + handout) + tải/tách hình + G1: ~1 g 10 ph làm việc (13:33–14:15, 17:04–17:30, gồm lúc chờ tải file; không tính lúc Thanh tạm dừng). Ngữ cảnh session khi xong G1: ~425k token (con số tổng tích luỹ của cả session không đọc được từ app) |
+| 11-24 | Unit G · nguồn G2 | — | `explore-unit-g/src/L2/`: PPTX G2 (Canva, 81 trang) + 5 PDF (handout, Ex1&3, Ex6 Read and Hunt, Ex9 A5, Ex7 sticker). 2 file ≤10 MB qua connector Drive, còn lại qua Chrome của Thanh |
+| 11-24 | Unit G · hình G2 | — | 29 webp `assets/g2/img/`, 0 ảnh gen; từ vựng + cảnh dùng lại G1 (`@g1/img/…`). `kid-*` 17 người từ các bộ Ex7, **đo chiều cao vẽ trên slide 52–57** (cao ≈ 287 pt, thấp ≈ 210 pt) để chung một thước; bộ 3 của lớp luôn có đáp án ở giữa → bài về nhà ghép lại bộ 3 từ nhiều bộ (đáp án mới, mỗi hình sai vẫn chỉ khác 1 điểm). `ph-*` 12 khách Ex5/Ex6, người được hỏi tô màu + người mờ để so sánh |
+| 11-24 | Unit G · G2 | Sắp có | **Xong (nhánh `unit-g`):** `lessons/g2.js` theo mục 11 + `g2.voice.js` rỗng. Catalog: G2 sẵn sàng. `steps.json` thêm `g2` |
+| 11-24 | `types-rw.js` + CSS (cả `index.html` và `preview/index.html`) | Prompt chữ của `choose` luôn là 1 chip chữ to 1 dòng → 2 câu tràn trên điện thoại | Prompt có ≥ 2 câu: mỗi câu 1 dòng, chip lớp `long` cỡ chữ nhỏ hơn. Prompt 1 từ (mọi bài Unit I/H/G1) không đổi — đã soát: không bài cũ nào có prompt chữ 2 câu |
+| 11-24 | `tools/audit/run5.js` | "text overflow" báo cả phần tử không có chữ (hình `item-*` được `/preview/` phóng bằng CSS `scale` làm `scrollWidth` > khung, dù hình vẫn nằm gọn) | Chỉ báo khi phần tử có chữ |
+| 11-24 | Kiểm tra G2 | — | `/preview/`: 150 ảnh × 10 cỡ màn, **0 lỗi**; chạy trọn mọi bài (chọn đúng, ghép đủ chữ, ráp câu + 1 lần ráp sai → câu nhắc đúng), 0 lỗi JS. Hồi quy G1/I2/I4/I5/H1 (phone, laptop, tablet): 231 ảnh, 0 lỗi. Soát mắt: sửa 1 hình nhiễu sai (với "short", hình "small" = Bao cũng đúng) |
+| 11-24 | Unit G · thời gian G2 | — | Tải + tách + đề xuất + dựng + kiểm tra G2: ~30 ph làm việc (23:19–23:47, gồm lúc chờ Thanh duyệt hình). Tổng Unit G tới G2: ~1 g 40 ph |

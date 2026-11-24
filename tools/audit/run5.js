@@ -35,7 +35,7 @@ const CHECK = () => {
   for (const [g, arr] of groups) if (arr.length > 1) { const ks = arr.map(a => a.k); if (Math.max(...ks) / Math.min(...ks) > 1.3) issues.push('scale mix in .' + g.className.split(' ')[0] + ': ' + arr.slice(0, 4).map(a => a.src + '×' + a.k.toFixed(2)).join(', ')); }
   // upscaled pictures (blurry): drawn > 1.6x natural at DPR 1
   for (const i of document.images) { if (!vis(i) || !i.naturalWidth || i.classList.contains('scene') || i.closest('.blurfill') || i.closest('.st-cam')) continue; const r = i.getBoundingClientRect(); const k = Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight); if (k > 1.6 && r.width > 120) { issues.push('upscaled ' + i.getAttribute('src').split('/').pop() + ' ×' + k.toFixed(1)); break; } }
-  for (const e of document.querySelectorAll('button:not(.hot), .copt, .bubble, .tile, .ltile, .btile, .gword, .wordchip, .lbl, .name, .px-chip, .px-sent, .px-opt')) { if (vis(e) && (e.scrollWidth > e.clientWidth + 2)) { issues.push('text overflow: ' + e.innerText.slice(0, 30)); break; } }
+  for (const e of document.querySelectorAll('button:not(.hot), .copt, .bubble, .tile, .ltile, .btile, .gword, .wordchip, .lbl, .name, .px-chip, .px-sent, .px-opt')) { if (vis(e) && e.innerText.trim() && (e.scrollWidth > e.clientWidth + 2)) { issues.push('text overflow: ' + e.innerText.slice(0, 30)); break; } }
   // small touch targets
   const small = [];
   for (const e of document.querySelectorAll('button')) { if (!vis(e) || e.closest('.overlay') || e.closest('.chips')) continue; const r = e.getBoundingClientRect(); if (Math.min(r.width, r.height) / (window.STAGE || 1) < 40) small.push((e.className || 'btn').split(' ')[0] + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
