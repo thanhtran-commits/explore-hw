@@ -23,13 +23,13 @@
       { id: "E", title: "Transportation", nick: "Transport", badge: "🚌" },
       { id: "F", title: "People around us", nick: "People", badge: "👪" },
       {
-        /* Unit G — in progress (G1, G2 built 2026-11-24 on branch unit-g). No unit backgrounds / rewards / logo yet (Image Pipeline). */
+        /* Unit G — in progress (G1, G2 built 2026-11-24, G3 2026-11-25 on branch unit-g). No unit backgrounds / rewards / logo yet (Image Pipeline). */
         id: "G", title: "Appearance & body", nick: "Looks", badge: "👀", ready: true,
         cover: "assets/g1/img/scene-main.webp",
         lessons: [
           { id: "G1", title: "Describing characters", skills: ["L", "S"], file: "lessons/g1.js", ready: true, cover: "assets/g1/img/scene-album.webp" },
           { id: "G2", title: "Read and write: looks", skills: ["R", "W"], file: "lessons/g2.js", ready: true, cover: "assets/g2/img/ph-bigman.webp" },
-          { id: "G3", title: "Body parts", skills: ["L", "S"], file: "lessons/g3.js" },
+          { id: "G3", title: "Body parts", skills: ["L", "S"], file: "lessons/g3.js", ready: true, cover: "assets/g3/img/scene-body.webp" },
           { id: "G4", title: "Read and write: body", skills: ["R", "W"], file: "lessons/g4.js" },
           { id: "G5", title: "Party guests: revision", skills: ["L", "S", "R", "W"], file: "lessons/g5.js", review: true }
         ]

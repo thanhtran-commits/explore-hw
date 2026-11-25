@@ -1,6 +1,6 @@
 # EXPLORE Homework Web — Source of Truth
 *Bản gốc cho app homework EXPLORE. Mọi quyết định / thay đổi ghi vào đây, kèm ngày.*
-*Tạo: 2026-11-09 · Cập nhật: 2026-11-24 (nhánh `unit-g`: map Unit G + G1 + G2).*
+*Tạo: 2026-11-09 · Cập nhật: 2026-11-24 (nhánh `unit-g`: map Unit G + G1 + G2 + G3).*
 
 ---
 
@@ -128,7 +128,7 @@ Start → MAP → [VOCAB] Watch → Explore → Practice ×2 → Ôn lại từ
 | 8e | Phần thưởng: dấu chặng, chọn món, con phố, hộ chiếu | ✅ 2026-11-18 |
 | 8f | Giao diện v4 (dịu mắt) + v5 (tỉ lệ kiểu Duolingo ABC) | ✅ 2026-11-23 — đang chạy thử ở `/preview/` (build 20261123082031), Thanh duyệt "ok rồi". Trang chính vẫn là bản v3 + phần thưởng |
 | 9 | Unit H (thử nghiệm quy trình làm unit) | 🔄 2026-11-24 — map đã chốt (xem HANDOVER.md), 5 file slide ở `explore-unit-h/` (cạnh repo); ✅ đã tách hình thô → `explore-unit-h/_extract/` (599 hình + contact sheet); 🔄 H1 đã viết (`lessons/h1.js`, 42 hình `assets/h1/img/`), chưa có giọng thu / nền / phần thưởng; bước kế: H2 |
-| 10 | Unit G (song song với H, nhánh `unit-g`) | 🔄 2026-11-24 — map G1–G5 đã duyệt (`explore-unit-g/MAP-UNIT-G.md`, mục 11); ✅ G1 xong trên nhánh `unit-g` (`lessons/g1.js`, 41 hình `assets/g1/img/`, audit `/preview/` 160 ảnh × 10 cỡ màn: 0 lỗi); ✅ G2 xong (`lessons/g2.js`, 29 hình `assets/g2/img/` + dùng lại hình G1, 150 ảnh × 10 cỡ màn: 0 lỗi); chưa có giọng thu / nền / phần thưởng; bước kế: G3 |
+| 10 | Unit G (song song với H, nhánh `unit-g`) | 🔄 2026-11-24 — map G1–G5 đã duyệt (`explore-unit-g/MAP-UNIT-G.md`, mục 11); ✅ G1 xong trên nhánh `unit-g` (`lessons/g1.js`, 41 hình `assets/g1/img/`, audit `/preview/` 160 ảnh × 10 cỡ màn: 0 lỗi); ✅ G2 xong (`lessons/g2.js`, 29 hình `assets/g2/img/` + dùng lại hình G1, 150 ảnh × 10 cỡ màn: 0 lỗi); ✅ G3 xong (`lessons/g3.js`, 46 hình `assets/g3/img/`, 110 ảnh × 10 cỡ màn: 0 lỗi); chưa có giọng thu / nền / phần thưởng; bước kế: G4 |
 | 7 | Unit A → F, J, K… | Sau Unit H — dùng số token/thời gian thật của H (và G) để ước lượng |
 
 ## 7. Map I1 (bản 2)
@@ -154,7 +154,7 @@ Thanh chốt theo đề xuất: gán tính từ theo Ex1 (slide xác nhận) · 
 |---|---|---|---|
 | **G1 (L&S)** ✅ | Watch → Explore (4 cặp trên cảnh cả nhóm) → *Who's at the door?* (nghe 1 từ → 1 trong 2 khách, cặp mới) → *Say it* → Recap | He / She / It is + tính từ → thẻ → *Seat the guests* (nghe "Number one. He is big." → bấm khách; 6 khách 5 ghế) → *Pick and say* (nói cả câu, nhận từ đúng khác `alsoOk`) | Is he/she/it …? → thẻ → *Find the secret guest* (2 cặp hỏi–đáp → 1 trong 4 khách) → *Answer Kim* (Yes, she is / No, it isn't; không nhận "Yes, she's") |
 | **G2 (R&W)** ✅ | Watch đọc chữ theo cặp (hình G1) → Explore → *Read & match* (từ → 1 trong 3 hình; hình thứ 3 là người mà từ chắc chắn sai) → *Missing letters* (Ex4/Ex5) → *Mixed-up letters* (HW Ex1) → Recap | Watch câu (chữ hoa đầu câu, dấu chấm, "is") → thẻ → *Read and choose* (2 câu → 1 trong 3 người, Ex7 ghép lại để không trùng đáp án lớp và mỗi hình sai khác 1 điểm) → *Build the caption* (thẻ bẫy: chữ thường, thiếu dấu chấm, sai he/she/it) | thẻ hỏi–đáp → *Read and stick* (Ex9: câu hỏi + "Yes,"/"No," → chọn phần còn lại) |
-| G3 (L&S) | bong bóng (one/two, arm/hand…) · One or two? | I've/He's/She's/It's got · nghe chọn thẻ · nhìn nói + "I've got…" về HV | — |
+| **G3 (L&S)** ✅ | 17 từ (11 bộ phận + 6 dạng hai: *an eye / two eyes … a foot / two feet*). Watch + Explore trên Bao (4 vùng: Head · Eyes, ears & nose · Arms & hands · Legs & feet; cảnh quầy = máy quay zoom vào Bao) → *Pop the bubble* (luôn có cặp dễ nhầm arm/hand, leg/foot, head/face, một/hai) → *One or two?* (nói; "two foots" không nhận) → Recap | Watch An / Bao / Hana / gấu bông (chip "He has ➜ He's", "I have ➜ I've") → thẻ → *Which card?* (nghe → 1 trong 3 thẻ bộ phận + huy hiệu người; sai khác người HOẶC bộ phận/số) → *Look and say* (has/have + got + bộ phận) + 1 câu "I've got…" về chính HV (thay video My body) | — (không có FL mới) |
 | G4 (R&W) | khoanh chữ · xếp chữ · chữ cái đầu | big/small + bộ phận · đọc chọn hình · ráp a/two → big/small → bộ phận | Has it got…? → Yes, it has / No, it hasn't |
 | G5 (tổng hợp) | xếp Looks/Body · nghe 2 manh mối · điền chữ | Zoom out (nói) · đọc nối · sổ khách (điền từ) | Is / Has · Party board game (vỏ Race home) |
 
@@ -244,3 +244,10 @@ Thanh chốt theo đề xuất: gán tính từ theo Ex1 (slide xác nhận) · 
 | 11-24 | `tools/audit/run5.js` | "text overflow" báo cả phần tử không có chữ (hình `item-*` được `/preview/` phóng bằng CSS `scale` làm `scrollWidth` > khung, dù hình vẫn nằm gọn) | Chỉ báo khi phần tử có chữ |
 | 11-24 | Kiểm tra G2 | — | `/preview/`: 150 ảnh × 10 cỡ màn, **0 lỗi**; chạy trọn mọi bài (chọn đúng, ghép đủ chữ, ráp câu + 1 lần ráp sai → câu nhắc đúng), 0 lỗi JS. Hồi quy G1/I2/I4/I5/H1 (phone, laptop, tablet): 231 ảnh, 0 lỗi. Soát mắt: sửa 1 hình nhiễu sai (với "short", hình "small" = Bao cũng đúng) |
 | 11-24 | Unit G · thời gian G2 | — | Tải + tách + đề xuất + dựng + kiểm tra G2: ~30 ph làm việc (23:19–23:47, gồm lúc chờ Thanh duyệt hình). Tổng Unit G tới G2: ~1 g 40 ph |
+| 11-25 | Unit G · nguồn G3 | — | `explore-unit-g/src/L3/`: PPTX G3 (Canva, 73 trang) + 5 PDF (handout, flashcard bộ phận, thẻ Quick check, thẻ Ex9, sticker Ex8). 2 file ≤10 MB qua connector Drive, còn lại qua Chrome |
+| 11-25 | Unit G · hình G3 | — | 46 webp `assets/g3/img/`, 0 ảnh gen: `item-*` 17 bộ phận (flashcard, có dạng một / hai) · `scene-body` Bao trong phòng + `cart-head/face/arms/legs` (phóng to Bao như máy quay, mép khung cắt tự nhiên — bản cắt rời từng phần dán lên nền bị loại vì trông lơ lửng) · `gc-<người>-<bộ phận>` 19 thẻ kiểu Ex9 (bộ phận + huy hiệu bé trai / bé gái / gấu bông) · `ph-an/bao/hana/teddy/me` |
+| 11-25 | Unit G · G3 | Sắp có | **Xong (nhánh `unit-g`):** `lessons/g3.js` + `g3.voice.js` rỗng; chỉ 2 khối (Vocab, Grammar). Catalog: G3 sẵn sàng. `steps.json` thêm `g3` |
+| 11-25 | Engine (cả `/` và `/preview/`) | "He's" luôn giải thích là "He is"; thẻ chunks không tô được "He has got"; bài nói chỉ biết BE / động từ -ing ("I'm got") | Chip rút gọn trước "got": **He has ➜ He's, I have ➜ I've**; `fullChunk` hiểu "'s got / 've got"; từ có `verb: "got"`: câu đúng phải có has/'s (have/'ve) + **got** + bộ phận, câu mẫu "I've got two eyes.", nhắc "Full sentence, please! He's got…". Chỉ áp dụng cho từ có `verb: "got"` — Unit I/H, G1–G2 không đổi |
+| 11-25 | `/preview/` CSS · hàng thẻ Watch trên màn dọc | Cột tính theo `22cqw` của **canvas** (không phải của hàng) → hàng 4 thẻ rộng hơn khung, thẻ 3–4 rơi khỏi màn dọc. Lỗi có sẵn: đo được ở cả H1, I1 (bị che vì lúc chụp các thẻ sau chưa hiện) | Hàng thu hẹp (`.tight`): các cột chia đều bề rộng của hàng (`minmax(0,1fr)`). Trang chính (v3) dùng flex, không bị |
+| 11-25 | Kiểm tra G3 | — | `/preview/`: 110 ảnh × 10 cỡ màn, **0 lỗi** (sửa trong lúc làm: vùng bấm đầu/mặt < 44px ở đt ngang → cao 14.6%; khung lấy nét cảnh quầy nới 60%); chạy trọn mọi bài, micro giả lập ("two foots", "two eyes" thiếu He's got bị từ chối; "I've got two eyes." được nhận), 0 lỗi JS. Hồi quy G1/G2/I1–I5/H1 (phone, laptop, tablet): 372 ảnh, 0 lỗi. Trang chính (v3): G2/G3 chỉ còn cảnh báo "sinks" có sẵn, chạy trọn G3 |
+| 11-25 | Unit G · thời gian G3 | — | ~1 g 05 ph (06:14–07:21, gồm lúc chờ Thanh duyệt và ~20 ph mất vì script kiểm tra bấm bong bóng đang trôi — lỗi của script, đã sửa). Tổng Unit G tới G3: ~2 g 45 ph |

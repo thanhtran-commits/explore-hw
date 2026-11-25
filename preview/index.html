@@ -592,6 +592,8 @@ button.px-card:active{transform:translateY(2px)}
 .st-counter.watch .st-cfood.sel .lbl{background:var(--blue);color:#fff}
 .st-counter.watch .st-cfood.sel img{animation:stBounce .5s ease}
 .st-counter.tight{--fw:22cqw}
+/* 11-25: in the narrowed row the columns share the ROW's width (22cqw on the template resolved against the canvas → the 3rd/4th card fell off an upright screen) */
+.st-counter.tight{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));justify-items:center}
 /* a scene without a cart (I5's sky): the one word's picture + label stand on the part Kim looks at, no ring */
 .st-counter.solo{bottom:7%}
 .st-counter.solo{--fw:62cqw;--n:1}

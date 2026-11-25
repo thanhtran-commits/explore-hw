@@ -846,9 +846,11 @@
   const stripHtml = (s) => String(s).replace(/<b class=['"]m['"]>/g, '<span class="hl m">').replace(/<b>/g, '<span class="hl">').replace(/<\/b>/g, "</span>");
   /* "He's eating" in a strip's merged chunk → ["He is", "He's"] (the chip row "He is ➜ He's") */
   function contraction(strip) {
-    const m = /<b class=['"]m['"]>\s*(He|She|It|I|You|We|They)('s|'m|'re)\b/.exec(strip || "");
+    const m = /<b class=['"]m['"]>\s*(He|She|It|I|You|We|They)('s|'m|'re|'ve)\b(\s+got\b)?/.exec(strip || "");
     if (!m) return null;
-    return [m[1] + { "'s": " is", "'m": " am", "'re": " are" }[m[2]], m[1] + m[2]];
+    /* before "got" the buddies are has / have (G3: He's got = He has got · I've got = I have got) */
+    const full = m[3] || m[2] === "'ve" ? { "'s": " has", "'ve": " have" }[m[2]] : { "'s": " is", "'m": " am", "'re": " are" }[m[2]];
+    return [m[1] + full, m[1] + m[2]];
   }
 
   /* the bottom column of a scene screen (Watch caption, Explore button / tray) shares the visible frame's edges:
@@ -1198,7 +1200,7 @@
     return box;
   }
   const chunkHtml = (sent, chunk) => { const s = esc(sent), k = s.indexOf(esc(chunk)); return k < 0 ? s : s.slice(0, k) + `<span class="hl">${esc(chunk)}</span>` + s.slice(k + esc(chunk).length); };
-  const fullChunk = (chunk) => chunk.replace(/^(He|She|It)'s/, "$1 is").replace(/^I'm/, "I am").replace(/^(You|We|They)'re/, "$1 are");
+  const fullChunk = (chunk) => chunk.replace(/^(He|She|It)'s got/, "$1 has got").replace(/^(I|You|We|They)'ve got/, "$1 have got").replace(/^(He|She|It)'s/, "$1 is").replace(/^I'm/, "I am").replace(/^(You|We|They)'re/, "$1 are");
   function cards(step, run, qa) {
     const root = h("div", { class: "st st-cards" + (qa ? " qa" : "") });
     const bar = h("i");
@@ -1357,13 +1359,18 @@
   const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" };
   /* adjective words (G1: big, tall…) have no -ing verb: the model sentence uses the full form "He is big." (as the G1 slides) */
   const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" };
+  /* "got" words (G3 body parts): has / have instead of BE — "He's got two hands." · "I've got two eyes." */
+  const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
+  const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
   function judgeSentence(alts, subj, foods, verbs) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
     /* verbs: the -ing words the answer must use (and no other) — "She's drinking ice cream" is the I3/I5 STS Insights error */
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
     const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && ["eating", "drinking"].filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
-    if (norm.some((t) => BE_RX[subj].test(t) && foods.every((f) => has(t, f)) && verbOk(t))) return "ok";
+    const got = foods.length && foods.every((f) => L.words[f].verb === "got");
+    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
+    if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
     if (verbs && norm.some((t) => foods.every((f) => has(t, f)) && !verbOk(t))) return "verb";
     if (norm.some((t) => foods.every((f) => has(t, f)))) return "be";
     if (norm.some((t) => foods.some((f) => has(t, f)))) return "more";
@@ -1789,7 +1796,7 @@
     const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");   /* adj: "He is big." — no verb */
     /* parts: one sentence per verb — "She's eating rice. She's drinking milk." (same verb → one sentence with "and") */
     const partsOf = (it) => it.parts || [{ verb: it.verb || vOf(it.foods[0]), foods: it.foods }];
-    const model = (it) => it.short ? it.short : partsOf(it).map((p) => p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`).join(" ");
+    const model = (it) => it.short ? it.short : partsOf(it).map((p) => p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`).join(" ");
     function paintPic(it) {
       pic.innerHTML = "";
       if (it.plate) {
@@ -1811,7 +1818,7 @@
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs) === "ok")) return true;
         return v === "verb" ? "Eating or drinking? Try again!" : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} is!` : `Say: No, ${it.s} isn't!`)
-          : v === "be" ? (vOf(it.foods[0]) ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…` : `Full sentence, please! ${FULL[it.s]}…`)
+          : v === "be" ? (vOf(it.foods[0]) === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : vOf(it.foods[0]) ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : "Look at the picture again. Try again!";
       },
       model, playModel: (it) => Audio_.speak(model(it), "narrator"),
