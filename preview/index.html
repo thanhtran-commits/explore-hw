@@ -186,7 +186,7 @@ button.px-card:active{transform:translateY(2px)}
 
 /* -- 7. choose: word → pictures (P4) · picture + sentence → ✓ ✗ (P5) · picture → words / sentences · picture + sound → pictures -- */
 .px-word-chip{font-size:max(34px,calc(42 * var(--u)));padding:calc(10 * var(--u)) calc(30 * var(--u));border-radius:16px}
-.px-word-chip.long{font-size:max(22px,calc(30 * var(--u)));line-height:1.3;text-align:left;padding:calc(10 * var(--u)) calc(22 * var(--u))}
+.px-word-chip.long{font-size:max(22px,calc(30 * var(--u)));line-height:1.3;text-align:left;white-space:normal;min-width:0;padding:calc(10 * var(--u)) calc(22 * var(--u))}
 /* a sound + ✓ ✗ only (no picture): the pair right under the bar, the marks under it (top-anchored, v5) */
 .px-main[data-lay="marks"]:not(:has(.px-pic)){gap:calc(32 * var(--u))}
 .px-main[data-lay="marks"]:not(:has(.px-pic)) .px-bubble{padding:calc(14 * var(--u)) calc(30 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u))}
