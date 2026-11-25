@@ -1362,12 +1362,13 @@
   /* "got" words (G3 body parts): has / have instead of BE — "He's got two hands." · "I've got two eyes." */
   const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
   const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
-  function judgeSentence(alts, subj, foods, verbs) {
+  /* pool: the verbs this step tells apart (default eating / drinking; H3: wearing / holding via step.verbSet) */
+  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"]) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
     /* verbs: the -ing words the answer must use (and no other) — "She's drinking ice cream" is the I3/I5 STS Insights error */
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
-    const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && ["eating", "drinking"].filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
+    const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && pool.filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
     const got = foods.length && foods.every((f) => L.words[f].verb === "got");
     const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
     if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
@@ -1815,14 +1816,16 @@
       paint: (it, tk, live) => { paintPic(it); if (live) pic.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 300 }); },
       ask: (it) => Audio_.speak(it.q, "kim"),
       judge: (alts, it) => {
-        const verbs = step.checkVerb ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
-        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs);
+        /* a short answer has no foods → no verb to check (H5 Let's Play Cards mixes short answers with checkVerb: crashed before) */
+        const verbs = step.checkVerb && !it.short ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
+        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet);
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
-        if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs) === "ok")) return true;
-        return v === "verb" ? "Eating or drinking? Try again!" : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
-          : v === "be" ? (vOf(it.foods[0]) === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : vOf(it.foods[0]) ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…` : `Full sentence, please! ${FULL[it.s]}…`)
-          : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : "Look at the picture again. Try again!";
+        if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet) === "ok")) return true;
+        const pv = it.short ? "" : partsOf(it)[0].verb;   /* got (G3+) · an -ing verb (I, H) · none = an adjective (G1) */
+        return v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
+          : v === "be" ? (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
+          : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : (step.foodLine || "Look at the picture again. Try again!");
       },
       model, playModel: (it) => Audio_.speak(model(it), "narrator"),
       onReveal: (it, good) => { if (good) movePawn(); }
