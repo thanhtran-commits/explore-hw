@@ -1376,13 +1376,15 @@
     if (norm.some((t) => foods.some((f) => has(t, f)))) return "more";
     return "food";
   }
-  /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there */
+  /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there.
+   * G5: the verb comes from the model short answer — "Yes, it has." / "No, he hasn't." (Has … got?) check has / hasn't the same way */
+  const auxOf = (it) => (/\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is");
   function judgeShort(alts, it) {
-    const yes = it.short.startsWith("Yes");
+    const yes = it.short.startsWith("Yes"), aux = auxOf(it);
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const yn = (t) => (yes ? /\b(yes|yeah|yep)\b/ : /\b(no|nope)\b/).test(t);
-    const tail = (t) => yes ? new RegExp("\\b" + it.s + " is\\b").test(t)   /* "Yes, she's" is the STS Insights error → not accepted */ && !/isn'?t|is not/.test(t)
-                            : new RegExp("\\b" + it.s + " (isn'?t|is not|isnt)\\b|\\bisn'?t\\b").test(t);
+    const tail = (t) => yes ? new RegExp("\\b" + it.s + " " + aux + "\\b").test(t)   /* "Yes, she's" is the STS Insights error → not accepted */ && !new RegExp(aux + "n'?t|" + aux + " not").test(t)
+                            : new RegExp("\\b" + it.s + " (" + aux + "n'?t|" + aux + " not|" + aux + "nt)\\b|\\b" + aux + "n'?t\\b").test(t);
     if (norm.some((t) => yn(t) && tail(t))) return "ok";
     if (norm.some(yn)) return "short";
     return "yn";
@@ -1778,7 +1780,7 @@
     let board = null, token = null, pawnAt = 0;
     if (step.board) {
       board = h("div", { class: "px-board", "aria-label": "Race home" });
-      for (let k = 0; k <= step.items.length; k++) board.append(h("span", { class: k === step.items.length ? "home" : "" }, k === step.items.length ? "🏠" : String(k + 1)));
+      for (let k = 0; k <= step.items.length; k++) board.append(h("span", { class: k === step.items.length ? "home" : "" }, k === step.items.length ? step.home || "🏠" : String(k + 1)));
       token = h("img", { class: "px-token", src: ver("assets/common/kim/kim-head-cheer.webp"), alt: "" });
       board.firstChild.append(token);
       head.append(board);
@@ -1791,7 +1793,8 @@
       pawnAt = Math.min(pawnAt + 1, step.items.length); board.children[pawnAt].append(token);
       token.animate([{ transform: "translate(-50%,-14px) scale(1.2)" }, { transform: "translate(-50%,0)" }], { duration: 400 });
     };
-    const items = shuffle(step.items).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
+    /* keepOrder (G5 Zoom out): the items come in pairs (close-up → the whole picture), so they are not shuffled */
+    const items = (step.keepOrder ? step.items.slice() : shuffle(step.items)).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
     const join = (fs) => fs.map((f) => L.words[f].label).join(" and ");
     const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");   /* adj: "He is big." — no verb */
     /* parts: one sentence per verb — "She's eating rice. She's drinking milk." (same verb → one sentence with "and") */
@@ -1817,7 +1820,7 @@
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs) === "ok")) return true;
-        return v === "verb" ? "Eating or drinking? Try again!" : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} is!` : `Say: No, ${it.s} isn't!`)
+        return v === "verb" ? "Eating or drinking? Try again!" : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
           : v === "be" ? (vOf(it.foods[0]) === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : vOf(it.foods[0]) ? `Full sentence, please! ${PRON[it.s]} ${vOf(it.foods[0])}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : "Look at the picture again. Try again!";
       },
