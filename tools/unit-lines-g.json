@@ -1,0 +1,1682 @@
+[
+ {
+  "voice": "kim",
+  "text": "Hooray! You met all the party guests!",
+  "id": "u001"
+ },
+ {
+  "voice": "narrator",
+  "text": "big",
+  "id": "u002"
+ },
+ {
+  "voice": "narrator",
+  "text": "small",
+  "id": "u003"
+ },
+ {
+  "voice": "narrator",
+  "text": "short",
+  "id": "u004"
+ },
+ {
+  "voice": "narrator",
+  "text": "tall",
+  "id": "u005"
+ },
+ {
+  "voice": "narrator",
+  "text": "young",
+  "id": "u006"
+ },
+ {
+  "voice": "narrator",
+  "text": "old",
+  "id": "u007"
+ },
+ {
+  "voice": "narrator",
+  "text": "beautiful",
+  "id": "u008"
+ },
+ {
+  "voice": "narrator",
+  "text": "ugly",
+  "id": "u009"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is An. And this is her grandma, Grandma Lan.",
+  "id": "u010"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Grandma Lan's birthday party today!",
+  "id": "u011"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look! The guests are here. Hello, Kai! Hello, Bao!",
+  "id": "u012"
+ },
+ {
+  "voice": "narrator",
+  "text": "Kai is big.",
+  "id": "u013"
+ },
+ {
+  "voice": "narrator",
+  "text": "Bao is small.",
+  "id": "u014"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hana is short.",
+  "id": "u015"
+ },
+ {
+  "voice": "narrator",
+  "text": "Yuna is tall.",
+  "id": "u016"
+ },
+ {
+  "voice": "narrator",
+  "text": "Jin is young.",
+  "id": "u017"
+ },
+ {
+  "voice": "narrator",
+  "text": "Mr. Ken is old.",
+  "id": "u018"
+ },
+ {
+  "voice": "narrator",
+  "text": "Mei is beautiful.",
+  "id": "u019"
+ },
+ {
+  "voice": "narrator",
+  "text": "And Momo the monster? Momo is ugly!",
+  "id": "u020"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now it's your turn. Tap the guests!",
+  "id": "u021"
+ },
+ {
+  "voice": "kim",
+  "text": "Tap the guests. Then tap the cards and listen.",
+  "id": "u022"
+ },
+ {
+  "voice": "kim",
+  "text": "Knock, knock! Two guests are at the door. Listen to the word. Tap the right guest!",
+  "id": "u023"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen. Who is it? Tap the guest!",
+  "id": "u024"
+ },
+ {
+  "voice": "kim",
+  "text": "Now it's your turn to talk! Look at the guest in colour and say the word. I'm listening!",
+  "id": "u025"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the guest. Say the word!",
+  "id": "u026"
+ },
+ {
+  "voice": "kim",
+  "text": "Look! Say the word.",
+  "id": "u027"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at Kai. He is a boy.",
+  "id": "u028"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is big.",
+  "id": "u029"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at Yuna. She is a girl.",
+  "id": "u030"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is tall.",
+  "id": "u031"
+ },
+ {
+  "voice": "narrator",
+  "text": "And Momo? Momo is a monster.",
+  "id": "u032"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is ugly.",
+  "id": "u033"
+ },
+ {
+  "voice": "narrator",
+  "text": "A boy: he is. A girl: she is. A monster: it is. Now tap and listen!",
+  "id": "u034"
+ },
+ {
+  "voice": "kim",
+  "text": "Let's seat the guests at the table! Listen to the number and the sentence. Tap the right guest!",
+  "id": "u035"
+ },
+ {
+  "voice": "narrator",
+  "text": "Number one.",
+  "id": "u036"
+ },
+ {
+  "voice": "kim",
+  "text": "He is big.",
+  "id": "u037"
+ },
+ {
+  "voice": "narrator",
+  "text": "Number two.",
+  "id": "u038"
+ },
+ {
+  "voice": "kim",
+  "text": "She is short.",
+  "id": "u039"
+ },
+ {
+  "voice": "narrator",
+  "text": "Number three.",
+  "id": "u040"
+ },
+ {
+  "voice": "kim",
+  "text": "It is ugly.",
+  "id": "u041"
+ },
+ {
+  "voice": "narrator",
+  "text": "Number four.",
+  "id": "u042"
+ },
+ {
+  "voice": "kim",
+  "text": "He is old.",
+  "id": "u043"
+ },
+ {
+  "voice": "narrator",
+  "text": "Number five.",
+  "id": "u044"
+ },
+ {
+  "voice": "kim",
+  "text": "She is tall.",
+  "id": "u045"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the guest in colour. Say a full sentence: He is… She is… It is…",
+  "id": "u046"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is small.",
+  "id": "u047"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! He is…",
+  "id": "u048"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! She is…",
+  "id": "u049"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at it!",
+  "id": "u050"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is big.",
+  "id": "u051"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! It is…",
+  "id": "u052"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is old.",
+  "id": "u053"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is old.",
+  "id": "u054"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is beautiful.",
+  "id": "u055"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at Kai. Is he big?",
+  "id": "u056"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he small?",
+  "id": "u057"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at Grandma Lan. Is she young?",
+  "id": "u058"
+ },
+ {
+  "voice": "narrator",
+  "text": "And Momo. Is it ugly?",
+  "id": "u059"
+ },
+ {
+  "voice": "kim",
+  "text": "Yes, it is.",
+  "id": "u060"
+ },
+ {
+  "voice": "narrator",
+  "text": "Answer yes or no. Then say he, she or it, and is or isn't. Now tap and listen!",
+  "id": "u061"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he big?",
+  "id": "u062"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is she tall?",
+  "id": "u063"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is it ugly?",
+  "id": "u064"
+ },
+ {
+  "voice": "kim",
+  "text": "Who is the secret guest? Listen to two questions and two answers. Then tap the guest!",
+  "id": "u065"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen to the questions and answers. Who is the secret guest?",
+  "id": "u066"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he old?",
+  "id": "u067"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is she young?",
+  "id": "u068"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is she short?",
+  "id": "u069"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is it big?",
+  "id": "u070"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he young?",
+  "id": "u071"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he tall?",
+  "id": "u072"
+ },
+ {
+  "voice": "kim",
+  "text": "Kim asks you a question. Answer: Yes, she is. Or: No, he isn't.",
+  "id": "u073"
+ },
+ {
+  "voice": "kim",
+  "text": "Is she short?",
+  "id": "u074"
+ },
+ {
+  "voice": "kim",
+  "text": "Is he young?",
+  "id": "u075"
+ },
+ {
+  "voice": "kim",
+  "text": "Is it beautiful?",
+  "id": "u076"
+ },
+ {
+  "voice": "narrator",
+  "text": "No, it isn't.",
+  "id": "u077"
+ },
+ {
+  "voice": "kim",
+  "text": "Say: No, it isn't!",
+  "id": "u078"
+ },
+ {
+  "voice": "kim",
+  "text": "Is he small?",
+  "id": "u079"
+ },
+ {
+  "voice": "kim",
+  "text": "Is she young?",
+  "id": "u080"
+ },
+ {
+  "voice": "kim",
+  "text": "Is she beautiful?",
+  "id": "u081"
+ },
+ {
+  "voice": "kim",
+  "text": "Hooray! You can read and write about the party guests!",
+  "id": "u082"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hi again! Let's read the words for the party guests!",
+  "id": "u083"
+ },
+ {
+  "voice": "narrator",
+  "text": "Big. B, I, G.",
+  "id": "u084"
+ },
+ {
+  "voice": "narrator",
+  "text": "Small has two Ls at the end.",
+  "id": "u085"
+ },
+ {
+  "voice": "narrator",
+  "text": "Short. O and R in the middle.",
+  "id": "u086"
+ },
+ {
+  "voice": "narrator",
+  "text": "Tall has two Ls, too!",
+  "id": "u087"
+ },
+ {
+  "voice": "narrator",
+  "text": "Young. Look! O and U.",
+  "id": "u088"
+ },
+ {
+  "voice": "narrator",
+  "text": "Old. O, L, D.",
+  "id": "u089"
+ },
+ {
+  "voice": "narrator",
+  "text": "Beautiful is a long word. B, E, A, U… then tiful!",
+  "id": "u090"
+ },
+ {
+  "voice": "narrator",
+  "text": "Ugly. U, G, L, Y.",
+  "id": "u091"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now tap the guests. Read the words and listen!",
+  "id": "u092"
+ },
+ {
+  "voice": "kim",
+  "text": "Tap the guests. Read the word, then tap and listen.",
+  "id": "u093"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the word. Tap the missing letter!",
+  "id": "u094"
+ },
+ {
+  "voice": "narrator",
+  "text": "Let's read! He is big.",
+  "id": "u095"
+ },
+ {
+  "voice": "narrator",
+  "text": "A sentence starts with a big letter. And it ends with a full stop.",
+  "id": "u096"
+ },
+ {
+  "voice": "narrator",
+  "text": "Don't forget is! It is ugly.",
+  "id": "u097"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is. She is. It is. Now tap and read!",
+  "id": "u098"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the sentences. Tap the right picture!",
+  "id": "u099"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is short. He is old.",
+  "id": "u100"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is tall. She is young.",
+  "id": "u101"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is small. He is young.",
+  "id": "u102"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is big. She is old.",
+  "id": "u103"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is small. It is ugly.",
+  "id": "u104"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is tall. She is old.",
+  "id": "u105"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the picture. Build the sentence. Big letter first, full stop at the end!",
+  "id": "u106"
+ },
+ {
+  "voice": "kim",
+  "text": "Start with a big letter!",
+  "id": "u107"
+ },
+ {
+  "voice": "kim",
+  "text": "A boy: he. A girl: she. A monster: it!",
+  "id": "u108"
+ },
+ {
+  "voice": "kim",
+  "text": "Don't forget the full stop!",
+  "id": "u109"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is short.",
+  "id": "u110"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is small.",
+  "id": "u111"
+ },
+ {
+  "voice": "kim",
+  "text": "Look and read. Tap the right answer!",
+  "id": "u112"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is she old?",
+  "id": "u113"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is it small?",
+  "id": "u114"
+ },
+ {
+  "voice": "kim",
+  "text": "No, it isn't.",
+  "id": "u115"
+ },
+ {
+  "voice": "kim",
+  "text": "Hooray! You know your body words!",
+  "id": "u116"
+ },
+ {
+  "voice": "narrator",
+  "text": "a head",
+  "id": "u117"
+ },
+ {
+  "voice": "narrator",
+  "text": "hair",
+  "id": "u118"
+ },
+ {
+  "voice": "narrator",
+  "text": "a face",
+  "id": "u119"
+ },
+ {
+  "voice": "narrator",
+  "text": "a nose",
+  "id": "u120"
+ },
+ {
+  "voice": "narrator",
+  "text": "a mouth",
+  "id": "u121"
+ },
+ {
+  "voice": "narrator",
+  "text": "an eye",
+  "id": "u122"
+ },
+ {
+  "voice": "narrator",
+  "text": "two eyes",
+  "id": "u123"
+ },
+ {
+  "voice": "narrator",
+  "text": "an ear",
+  "id": "u124"
+ },
+ {
+  "voice": "narrator",
+  "text": "two ears",
+  "id": "u125"
+ },
+ {
+  "voice": "narrator",
+  "text": "an arm",
+  "id": "u126"
+ },
+ {
+  "voice": "narrator",
+  "text": "two arms",
+  "id": "u127"
+ },
+ {
+  "voice": "narrator",
+  "text": "a hand",
+  "id": "u128"
+ },
+ {
+  "voice": "narrator",
+  "text": "two hands",
+  "id": "u129"
+ },
+ {
+  "voice": "narrator",
+  "text": "a leg",
+  "id": "u130"
+ },
+ {
+  "voice": "narrator",
+  "text": "two legs",
+  "id": "u131"
+ },
+ {
+  "voice": "narrator",
+  "text": "a foot",
+  "id": "u132"
+ },
+ {
+  "voice": "narrator",
+  "text": "two feet",
+  "id": "u133"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is Bao. Let's learn the body words!",
+  "id": "u134"
+ },
+ {
+  "voice": "narrator",
+  "text": "Bao has got a head.",
+  "id": "u135"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hair. We don't count hair!",
+  "id": "u136"
+ },
+ {
+  "voice": "narrator",
+  "text": "A face.",
+  "id": "u137"
+ },
+ {
+  "voice": "narrator",
+  "text": "A mouth.",
+  "id": "u138"
+ },
+ {
+  "voice": "narrator",
+  "text": "One eye…",
+  "id": "u139"
+ },
+ {
+  "voice": "narrator",
+  "text": "two eyes!",
+  "id": "u140"
+ },
+ {
+  "voice": "narrator",
+  "text": "One ear…",
+  "id": "u141"
+ },
+ {
+  "voice": "narrator",
+  "text": "two ears!",
+  "id": "u142"
+ },
+ {
+  "voice": "narrator",
+  "text": "And a nose.",
+  "id": "u143"
+ },
+ {
+  "voice": "narrator",
+  "text": "One arm…",
+  "id": "u144"
+ },
+ {
+  "voice": "narrator",
+  "text": "two arms!",
+  "id": "u145"
+ },
+ {
+  "voice": "narrator",
+  "text": "One hand…",
+  "id": "u146"
+ },
+ {
+  "voice": "narrator",
+  "text": "two hands!",
+  "id": "u147"
+ },
+ {
+  "voice": "narrator",
+  "text": "One leg…",
+  "id": "u148"
+ },
+ {
+  "voice": "narrator",
+  "text": "two legs!",
+  "id": "u149"
+ },
+ {
+  "voice": "narrator",
+  "text": "One foot…",
+  "id": "u150"
+ },
+ {
+  "voice": "narrator",
+  "text": "two feet! Not foots. Feet!",
+  "id": "u151"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now it's your turn. Tap Bao!",
+  "id": "u152"
+ },
+ {
+  "voice": "kim",
+  "text": "Tap Bao. Then tap the cards and listen.",
+  "id": "u153"
+ },
+ {
+  "voice": "kim",
+  "text": "Let's play! Listen. One or two? Then pop the right bubble!",
+  "id": "u154"
+ },
+ {
+  "voice": "kim",
+  "text": "Now you talk! Look. One or two? Say it! I'm listening.",
+  "id": "u155"
+ },
+ {
+  "voice": "kim",
+  "text": "One or two? Say it!",
+  "id": "u156"
+ },
+ {
+  "voice": "kim",
+  "text": "Well done! You said all the body words!",
+  "id": "u157"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look! This is An. Listen!",
+  "id": "u158"
+ },
+ {
+  "voice": "kim",
+  "text": "I have got two arms!",
+  "id": "u159"
+ },
+ {
+  "voice": "kim",
+  "text": "I… have… I've! I've got two arms!",
+  "id": "u160"
+ },
+ {
+  "voice": "narrator",
+  "text": "And Bao? He has got two legs.",
+  "id": "u161"
+ },
+ {
+  "voice": "narrator",
+  "text": "He… has… He's! He's got two legs.",
+  "id": "u162"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hana. She's got two ears.",
+  "id": "u163"
+ },
+ {
+  "voice": "narrator",
+  "text": "And the teddy bear? It's got a head.",
+  "id": "u164"
+ },
+ {
+  "voice": "narrator",
+  "text": "I've got. He's got. She's got. It's got. Now tap and listen!",
+  "id": "u165"
+ },
+ {
+  "voice": "kim",
+  "text": "I have got two arms.",
+  "id": "u166"
+ },
+ {
+  "voice": "kim",
+  "text": "I've got two arms.",
+  "id": "u167"
+ },
+ {
+  "voice": "narrator",
+  "text": "He has got two legs.",
+  "id": "u168"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two legs.",
+  "id": "u169"
+ },
+ {
+  "voice": "narrator",
+  "text": "She has got two ears.",
+  "id": "u170"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two ears.",
+  "id": "u171"
+ },
+ {
+  "voice": "narrator",
+  "text": "It has got a head.",
+  "id": "u172"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a head.",
+  "id": "u173"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen to the sentence. Who is it? What has he got? Tap the right card!",
+  "id": "u174"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen. Tap the right card!",
+  "id": "u175"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two hands.",
+  "id": "u176"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two ears.",
+  "id": "u177"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a mouth.",
+  "id": "u178"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two feet.",
+  "id": "u179"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got two eyes.",
+  "id": "u180"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the card. Who is it? Say a full sentence: He's got… She's got… It's got…",
+  "id": "u181"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two eyes.",
+  "id": "u182"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! He's got…",
+  "id": "u183"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two arms.",
+  "id": "u184"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! She's got…",
+  "id": "u185"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! It's got…",
+  "id": "u186"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got a nose.",
+  "id": "u187"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two hands.",
+  "id": "u188"
+ },
+ {
+  "voice": "kim",
+  "text": "Look! It's you! Tell me about your body.",
+  "id": "u189"
+ },
+ {
+  "voice": "narrator",
+  "text": "I've got two eyes.",
+  "id": "u190"
+ },
+ {
+  "voice": "kim",
+  "text": "Full sentence, please! I've got…",
+  "id": "u191"
+ },
+ {
+  "voice": "kim",
+  "text": "Hooray! You can read and write about big and small!",
+  "id": "u192"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hi again! Let's read the body words on Bao!",
+  "id": "u193"
+ },
+ {
+  "voice": "narrator",
+  "text": "Head. E and A in the middle.",
+  "id": "u194"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hair. A and I.",
+  "id": "u195"
+ },
+ {
+  "voice": "narrator",
+  "text": "Mouth. O and U.",
+  "id": "u196"
+ },
+ {
+  "voice": "narrator",
+  "text": "Eye. E, Y, E.",
+  "id": "u197"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two eyes. Add an S!",
+  "id": "u198"
+ },
+ {
+  "voice": "narrator",
+  "text": "Nose. Don't forget the E at the end.",
+  "id": "u199"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two hands. H, A, N, D, S.",
+  "id": "u200"
+ },
+ {
+  "voice": "narrator",
+  "text": "Foot. Two O's.",
+  "id": "u201"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two feet. Two E's! Not foots.",
+  "id": "u202"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now tap Bao. Read the words and listen!",
+  "id": "u203"
+ },
+ {
+  "voice": "kim",
+  "text": "Tap Bao. Read the word, then tap and listen.",
+  "id": "u204"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the picture. Read the words. Tap the right word!",
+  "id": "u205"
+ },
+ {
+  "voice": "kim",
+  "text": "The first letter is there. Tap the other letters!",
+  "id": "u206"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at the two robots! Let's read.",
+  "id": "u207"
+ },
+ {
+  "voice": "narrator",
+  "text": "This robot. It's got a big head.",
+  "id": "u208"
+ },
+ {
+  "voice": "narrator",
+  "text": "This robot. It's got a small head.",
+  "id": "u209"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at An's hands. Big hands… small hands!",
+  "id": "u210"
+ },
+ {
+  "voice": "narrator",
+  "text": "Here, she's got two small hands.",
+  "id": "u211"
+ },
+ {
+  "voice": "narrator",
+  "text": "And the boy's ears? Big ears… small ears!",
+  "id": "u212"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two big ears!",
+  "id": "u213"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two, then big, then ears. Two big ears!",
+  "id": "u214"
+ },
+ {
+  "voice": "narrator",
+  "text": "A or two. Then big or small. Then the body word. Now tap and read!",
+  "id": "u215"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a big head.",
+  "id": "u216"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a small head.",
+  "id": "u217"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two small hands.",
+  "id": "u218"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two big ears.",
+  "id": "u219"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the sentence. Tap the right picture!",
+  "id": "u220"
+ },
+ {
+  "voice": "narrator",
+  "text": "I've got a small nose.",
+  "id": "u221"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two big hands.",
+  "id": "u222"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two small eyes.",
+  "id": "u223"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got two small arms.",
+  "id": "u224"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two small feet.",
+  "id": "u225"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the card. Who is it? Build the sentence!",
+  "id": "u226"
+ },
+ {
+  "voice": "kim",
+  "text": "One nose: a nose!",
+  "id": "u227"
+ },
+ {
+  "voice": "kim",
+  "text": "A boy: he. A girl: she. A robot: it!",
+  "id": "u228"
+ },
+ {
+  "voice": "kim",
+  "text": "A or two first. Then big or small!",
+  "id": "u229"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got a big nose.",
+  "id": "u230"
+ },
+ {
+  "voice": "kim",
+  "text": "Two hands: two, not a!",
+  "id": "u231"
+ },
+ {
+  "voice": "kim",
+  "text": "Two hands: add an S!",
+  "id": "u232"
+ },
+ {
+  "voice": "kim",
+  "text": "Two arms: two, not a!",
+  "id": "u233"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got two big arms.",
+  "id": "u234"
+ },
+ {
+  "voice": "kim",
+  "text": "Two eyes: two, not a!",
+  "id": "u235"
+ },
+ {
+  "voice": "kim",
+  "text": "Two eyes: add an S!",
+  "id": "u236"
+ },
+ {
+  "voice": "kim",
+  "text": "Two feet. Not foot: feet!",
+  "id": "u237"
+ },
+ {
+  "voice": "kim",
+  "text": "Two feet: two, not a!",
+  "id": "u238"
+ },
+ {
+  "voice": "narrator",
+  "text": "She's got two big feet.",
+  "id": "u239"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got a big head?",
+  "id": "u240"
+ },
+ {
+  "voice": "kim",
+  "text": "Yes, it has.",
+  "id": "u241"
+ },
+ {
+  "voice": "narrator",
+  "text": "And this robot? Has it got a big head?",
+  "id": "u242"
+ },
+ {
+  "voice": "kim",
+  "text": "No, it hasn't.",
+  "id": "u243"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has he got two big ears? Yes, he has.",
+  "id": "u244"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has… got? Yes, it has. No, it hasn't. Now tap and read!",
+  "id": "u245"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has he got two big ears?",
+  "id": "u246"
+ },
+ {
+  "voice": "kim",
+  "text": "Yes, he has.",
+  "id": "u247"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has she got two big hands?",
+  "id": "u248"
+ },
+ {
+  "voice": "kim",
+  "text": "No, she hasn't.",
+  "id": "u249"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got two big eyes?",
+  "id": "u250"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got a big mouth?",
+  "id": "u251"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got two small feet?",
+  "id": "u252"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got a small head?",
+  "id": "u253"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has she got two small hands?",
+  "id": "u254"
+ },
+ {
+  "voice": "kim",
+  "text": "Yes, she has.",
+  "id": "u255"
+ },
+ {
+  "voice": "kim",
+  "text": "Hooray! You can talk about the party guests!",
+  "id": "u256"
+ },
+ {
+  "voice": "narrator",
+  "text": "two big hands",
+  "id": "u257"
+ },
+ {
+  "voice": "narrator",
+  "text": "a big mouth",
+  "id": "u258"
+ },
+ {
+  "voice": "narrator",
+  "text": "a big head",
+  "id": "u259"
+ },
+ {
+  "voice": "narrator",
+  "text": "hand",
+  "id": "u260"
+ },
+ {
+  "voice": "narrator",
+  "text": "hands",
+  "id": "u261"
+ },
+ {
+  "voice": "narrator",
+  "text": "ear",
+  "id": "u262"
+ },
+ {
+  "voice": "narrator",
+  "text": "ears",
+  "id": "u263"
+ },
+ {
+  "voice": "narrator",
+  "text": "eyes",
+  "id": "u264"
+ },
+ {
+  "voice": "narrator",
+  "text": "head",
+  "id": "u265"
+ },
+ {
+  "voice": "narrator",
+  "text": "mouth",
+  "id": "u266"
+ },
+ {
+  "voice": "narrator",
+  "text": "nose",
+  "id": "u267"
+ },
+ {
+  "voice": "narrator",
+  "text": "foot",
+  "id": "u268"
+ },
+ {
+  "voice": "narrator",
+  "text": "feet",
+  "id": "u269"
+ },
+ {
+  "voice": "narrator",
+  "text": "legs",
+  "id": "u270"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Grandma Lan's party! Who's at the door?",
+  "id": "u271"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Kai. Kai is big.",
+  "id": "u272"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look! He's got two big hands.",
+  "id": "u273"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Bao. Bao is small.",
+  "id": "u274"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Jin. Jin is young.",
+  "id": "u275"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Mr Ken. He is old.",
+  "id": "u276"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Hana. Hana is short.",
+  "id": "u277"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Yuna. Yuna is tall.",
+  "id": "u278"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's Mei. Mei is beautiful.",
+  "id": "u279"
+ },
+ {
+  "voice": "narrator",
+  "text": "And Momo! Momo is ugly.",
+  "id": "u280"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a big mouth!",
+  "id": "u281"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look words: big, old, ugly. Body words: hands, mouth, feet. Let's pack the party bags!",
+  "id": "u282"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the word. Is it a look word or a body word? Tap the right bag!",
+  "id": "u283"
+ },
+ {
+  "voice": "kim",
+  "text": "Well done! The bags are packed!",
+  "id": "u284"
+ },
+ {
+  "voice": "narrator",
+  "text": "Looks: tall, short, big, small…",
+  "id": "u285"
+ },
+ {
+  "voice": "narrator",
+  "text": "Body: head, nose, hands…",
+  "id": "u286"
+ },
+ {
+  "voice": "narrator",
+  "text": "Looks… He is big!",
+  "id": "u287"
+ },
+ {
+  "voice": "narrator",
+  "text": "Body… He's got two big hands!",
+  "id": "u288"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen to two sentences. Who is it? Tap the guest!",
+  "id": "u289"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen to two sentences. Who is it?",
+  "id": "u290"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is young.",
+  "id": "u291"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is tall.",
+  "id": "u292"
+ },
+ {
+  "voice": "narrator",
+  "text": "She is young.",
+  "id": "u293"
+ },
+ {
+  "voice": "narrator",
+  "text": "Zoom in! He's got two big hands.",
+  "id": "u294"
+ },
+ {
+  "voice": "narrator",
+  "text": "Zoom out! It's Kai. He is big.",
+  "id": "u295"
+ },
+ {
+  "voice": "narrator",
+  "text": "Zoom in! It's got a big mouth.",
+  "id": "u296"
+ },
+ {
+  "voice": "narrator",
+  "text": "Zoom out! It's Momo. It is ugly.",
+  "id": "u297"
+ },
+ {
+  "voice": "narrator",
+  "text": "Big, ugly, old: is. Hands, mouth, head: has got. Now you zoom in and zoom out!",
+  "id": "u298"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom in: say the body part. Zoom out: say the look. Tap the mic and say a sentence!",
+  "id": "u299"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom in! Look at his hands!",
+  "id": "u300"
+ },
+ {
+  "voice": "narrator",
+  "text": "He's got two big hands.",
+  "id": "u301"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom out! Look at him!",
+  "id": "u302"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom in! Look at its mouth!",
+  "id": "u303"
+ },
+ {
+  "voice": "narrator",
+  "text": "It's got a big mouth.",
+  "id": "u304"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom out! Look at it!",
+  "id": "u305"
+ },
+ {
+  "voice": "kim",
+  "text": "Zoom in! Look at its head!",
+  "id": "u306"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the two sentences. Tap the right guest!",
+  "id": "u307"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is big. It's got a big mouth.",
+  "id": "u308"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is young. He's got two big hands.",
+  "id": "u309"
+ },
+ {
+  "voice": "narrator",
+  "text": "He is old. He's got hair.",
+  "id": "u310"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is small. It's got a big head.",
+  "id": "u311"
+ },
+ {
+  "voice": "narrator",
+  "text": "It is ugly. It's got a big nose.",
+  "id": "u312"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the guest book. Tap the word that fits the gap!",
+  "id": "u313"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is An. She is young. She's got two small hands.",
+  "id": "u314"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is a boy. He is young. He's got two big ears.",
+  "id": "u315"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is a robot. It's got a big head.",
+  "id": "u316"
+ },
+ {
+  "voice": "narrator",
+  "text": "This is a monster. It is ugly. It's got a big mouth and two big feet.",
+  "id": "u317"
+ },
+ {
+  "voice": "narrator",
+  "text": "A look word? Ask: Is she beautiful?",
+  "id": "u318"
+ },
+ {
+  "voice": "narrator",
+  "text": "A body word? Ask: Has he got two big hands?",
+  "id": "u319"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has it got a small head? No, it hasn't.",
+  "id": "u320"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is? Answer is or isn't. Has? Answer has or hasn't. Let's play!",
+  "id": "u321"
+ },
+ {
+  "voice": "kim",
+  "text": "Listen to the question and the answer. Is the answer right? Tap tick or cross!",
+  "id": "u322"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is she beautiful?",
+  "id": "u323"
+ },
+ {
+  "voice": "narrator",
+  "text": "Has he got two big hands?",
+  "id": "u324"
+ },
+ {
+  "voice": "kim",
+  "text": "Kim asks. Answer: Yes, she is. No, it hasn't… Get to the cake!",
+  "id": "u325"
+ },
+ {
+  "voice": "kim",
+  "text": "Has he got two small hands?",
+  "id": "u326"
+ },
+ {
+  "voice": "narrator",
+  "text": "No, he hasn't.",
+  "id": "u327"
+ },
+ {
+  "voice": "kim",
+  "text": "Say: No, he hasn't!",
+  "id": "u328"
+ },
+ {
+  "voice": "kim",
+  "text": "Is it ugly?",
+  "id": "u329"
+ },
+ {
+  "voice": "narrator",
+  "text": "Yes, it is.",
+  "id": "u330"
+ },
+ {
+  "voice": "kim",
+  "text": "Say: Yes, it is!",
+  "id": "u331"
+ },
+ {
+  "voice": "kim",
+  "text": "Has it got a big head?",
+  "id": "u332"
+ },
+ {
+  "voice": "narrator",
+  "text": "Yes, it has.",
+  "id": "u333"
+ },
+ {
+  "voice": "kim",
+  "text": "Say: Yes, it has!",
+  "id": "u334"
+ },
+ {
+  "voice": "kim",
+  "text": "Has it got a big nose?",
+  "id": "u335"
+ },
+ {
+  "voice": "kim",
+  "text": "Is she old?",
+  "id": "u336"
+ }
+]

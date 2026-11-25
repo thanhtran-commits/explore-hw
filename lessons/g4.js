@@ -93,8 +93,8 @@
               { scene: G3("cart-face"), food: "eyes", wordFirst: true, line: { text: "Two eyes. Add an S!" } },
               { scene: G3("cart-face"), food: "nose", wordFirst: true, line: { text: "Nose. Don't forget the E at the end." } },
               { scene: G3("cart-arms"), clear: true, food: "hands", wordFirst: true, line: { text: "Two hands. H, A, N, D, S." } },
-              { scene: G3("cart-legs"), clear: true, food: "foot", wordFirst: true, line: { text: "Foot. Two Os." } },
-              { scene: G3("cart-legs"), food: "feet", wordFirst: true, line: { text: "Two feet. Two Es! Not foots." } },
+              { scene: G3("cart-legs"), clear: true, food: "foot", wordFirst: true, line: { text: "Foot. Two O's." } },
+              { scene: G3("cart-legs"), food: "feet", wordFirst: true, line: { text: "Two feet. Two E's! Not foots." } },
               { scene: G3("scene-body"), clear: true, line: { text: "Now tap Bao. Read the words and listen!" } }
             ] },
 
