@@ -1363,9 +1363,12 @@
   const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
   const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
   /* pool: the verbs this step tells apart (default eating / drinking; H3: wearing / holding via step.verbSet) */
-  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"]) {
+  /* who (G, opt-in by step.whoLine): the right word but another he/she/it → "who", not "Full sentence, please!" (he/she/it mix-ups are the G1/G3 STS error) */
+  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"], who = false) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
-    const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
+    /* sayRx (G5): regexes the word must match instead of say — "is big" counts, "two big hands" does not.
+     * nearRx: a looser match for the hints only ("big" / "he big" → "Full sentence, please!", not "Look at the picture again") */
+    const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && (w.sayRx ? w.sayRx.some((r) => new RegExp(r).test(t)) : w.say.some((k) => t.includes(k))); };
     /* verbs: the -ing words the answer must use (and no other) — "She's drinking ice cream" is the I3/I5 STS Insights error */
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
     const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && pool.filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
@@ -1373,20 +1376,25 @@
     const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
     if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
     if (verbs && norm.some((t) => foods.every((f) => has(t, f)) && !verbOk(t))) return "verb";
-    if (norm.some((t) => foods.every((f) => has(t, f)))) return "be";
+    const near = (t, f) => (L.words[f].nearRx ? L.words[f].nearRx.some((r) => new RegExp(r).test(t)) : has(t, f));
+    const other = (t) => ["he", "she", "it"].filter((p) => p !== subj).some((p) => (got ? HAS_RX[p].test(t) && /\bgot\b/.test(t) : BE_RX[p].test(t)));
+    if (who && subj !== "i" && norm.some((t) => !subjOk(t) && other(t) && foods.every((f) => has(t, f)))) return "who";
+    if (norm.some((t) => foods.every((f) => near(t, f)))) return "be";
     if (norm.some((t) => foods.some((f) => has(t, f)))) return "more";
     return "food";
   }
   /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there.
    * G5: the verb comes from the model short answer — "Yes, it has." / "No, he hasn't." (Has … got?) check has / hasn't the same way */
   const auxOf = (it) => (/\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is");
-  function judgeShort(alts, it) {
+  /* sNot (G, opt-in by step.sNot): "No, she's not." is right too (is only — "No, he's not" is no answer to "Has he got…?") */
+  function judgeShort(alts, it, sNot = false) {
     const yes = it.short.startsWith("Yes"), aux = auxOf(it);
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const yn = (t) => (yes ? /\b(yes|yeah|yep)\b/ : /\b(no|nope)\b/).test(t);
     const tail = (t) => yes ? new RegExp("\\b" + it.s + " " + aux + "\\b").test(t)   /* "Yes, she's" is the STS Insights error → not accepted */ && !new RegExp(aux + "n'?t|" + aux + " not").test(t)
                             : new RegExp("\\b" + it.s + " (" + aux + "n'?t|" + aux + " not|" + aux + "nt)\\b|\\b" + aux + "n'?t\\b").test(t);
-    if (norm.some((t) => yn(t) && tail(t))) return "ok";
+    const notS = (t) => sNot && !yes && aux === "is" && new RegExp("\\b(" + it.s + " ?'?s|" + it.s + "s" + (it.s === "he" ? "|his" : "") + ") not\\b").test(t);
+    if (norm.some((t) => yn(t) && (tail(t) || notS(t)))) return "ok";
     if (norm.some(yn)) return "short";
     return "yn";
   }
@@ -1818,12 +1826,14 @@
       judge: (alts, it) => {
         /* a short answer has no foods → no verb to check (H5 Let's Play Cards mixes short answers with checkVerb: crashed before) */
         const verbs = step.checkVerb && !it.short ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
-        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet);
+        const whoLine = it.whoLine || step.whoLine;   /* per item (G5: the robot) or per step */
+        let v = it.short ? judgeShort(alts, it, step.sNot) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet, !!whoLine);
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet) === "ok")) return true;
+        if (whoLine && v !== "who" && !it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet, true) === "who")) v = "who";   /* "She is young" for Kai (young = alsoOk) */
         const pv = it.short ? "" : partsOf(it)[0].verb;   /* got (G3+) · an -ing verb (I, H) · none = an adjective (G1) */
-        return v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
+        return v === "who" ? whoLine : v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
           : v === "be" ? (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : (step.foodLine || "Look at the picture again. Try again!");
       },

@@ -46,7 +46,7 @@ for (const id of lessons) {
   Object.values(L.words).forEach((w) => { if (!w.audio && !w.phrase) add("narrator", w.label); });   /* phrase: answer-only words (H5 "a red T-shirt") */
   for (const b of L.blocks) for (const s of b.steps) {
     add("kim", s.intro); add("kim", s.instruction); add("kim", s.doneLine);
-    add("kim", s.ask); add("kim", s.verbLine); add("kim", s.moreLine); add("kim", s.foodLine);   /* say: Kim's question · answer: hints */
+    add("kim", s.ask); add("kim", s.verbLine); add("kim", s.moreLine); add("kim", s.foodLine); add("kim", s.whoLine);   /* say: Kim's question · answer: hints */
     (s.rounds || []).forEach((r) => { add("narrator", r.q); add("kim", r.a); });   /* names: question, then Kim's answer */
     if (s.type === "done") add("kim", s.title);
     (s.cues || []).forEach((c) => sayLine(c.line));
@@ -57,6 +57,7 @@ for (const id of lessons) {
       if (s.type === "pick") sayLine(it.say);
       [].concat(it.after || []).forEach((l) => sayLine(l));
       if (it.whyWrong) Object.values(it.whyWrong).forEach((t) => add("kim", t));
+      add("kim", it.whoLine);   /* answer: per-item he/she/it hint (G5 robot) */
       if (s.type === "build") sayLine(it.say || { text: it.tiles.join(" ").replace(/\s+([.,?!])/g, "$1"), who: it.who });
       if (s.type === "answer") {
         add("kim", it.q);

@@ -11,8 +11,13 @@
  */
 (function () {
   const G1 = (n) => "@g1/img/" + n, G3 = (n) => "@g3/img/" + n, G4 = (n) => "@g4/img/" + n;
-  /* look words: "He is big." — reject " got ": "He's got two big hands" is not "He is big" (the G5 error) */
-  const A = (label) => ({ label, img: G1("item-" + label), adj: true, group: "looks", say: [" " + label], reject: [" got "] });
+  /* look words: "He is big." — sayRx: the word must come right after is / 's and not before a body word, so
+   * "He is two big hands" / "He's got two big hands" (the G5 errors) don't count, but "He is big. He's got two big hands." does (QA 2026-11-26) */
+  const BODY = "hands?|mouth|head|ears?|eyes?|nose|feet|foot|legs?|arms?|hair|face|teeth|tooth|horns?|fingers?|toes?|tail", NOT_BODY = "\\b(?! (two |a )?(big |small )?(" + BODY + ")\\b)";
+  /* "his big" = speech recognition for "he's big" (as BE_RX); "He is a big boy" / "It is an ugly monster" / "really really big" count too (QA round 2) */
+  const A = (label) => ({ label, img: G1("item-" + label), adj: true, group: "looks", say: [" " + label],
+    sayRx: ["(\\bis|'s|\\bhes|\\bshes|\\bits|\\bhis|\\bam|\\bare) ((very|so|really|a|an) )*" + label + NOT_BODY],
+    nearRx: ["\\b" + label + NOT_BODY] });
   const B = (label, img) => ({ label, img: G3("item-" + img), verb: "got", group: "body", say: [" " + img] });
   /* gap words for the guest book: the body word alone ("two {small} {hands}") */
   const N = (img) => ({ label: img, img: G3("item-" + img), verb: "got", say: [" " + img] });
@@ -142,13 +147,14 @@
           /* P1 · Speaking — Zoom out! (Ex3): close-up → "'s got + part", the whole guest → "is + look" (pairs, not shuffled) */
           { type: "answer", id: "g-p1", skill: "S", title: "Zoom out!", keepOrder: true,
             intro: "Zoom in: say the body part. Zoom out: say the look. Tap the mic and say a sentence!",
+            whoLine: "A boy: he. A girl: she. A monster: it!",
             items: [
               { s: "he", img: "zoom-hands-kai",  foods: ["bighands"], q: "Zoom in! Look at his hands!" },
               { s: "he", img: "ph-kai",          foods: ["big"], alsoOk: ["young"], q: "Zoom out! Look at him!" },
               { s: "it", img: "zoom-momo-mouth", foods: ["bigmouth"], q: "Zoom in! Look at its mouth!" },
               { s: "it", img: "ph-momo",         foods: ["ugly"], alsoOk: ["big"], q: "Zoom out! Look at it!" },
               { s: "it", img: "zoom-robot-head", foods: ["bighead"], q: "Zoom in! Look at its head!" },
-              { s: "it", img: "ph-robot",        foods: ["small"], alsoOk: ["short"], q: "Zoom out! Look at it!" }
+              { s: "it", img: "ph-robot",        foods: ["small"], alsoOk: ["short"], q: "Zoom out! Look at it!", whoLine: "A boy: he. A girl: she. A robot: it!" }
             ] },
 
           /* P2 · Reading — Read and match (Ex8): is + 's got → 1 of 3 guests; new sentences (the photo cards were too small in the option boxes) */
@@ -210,7 +216,7 @@
             ] },
 
           /* P2 · Speaking — Party board game (Ex10, the Race home shell): answer Kim, move to the cake */
-          { type: "answer", id: "f-p2", skill: "S", title: "Party board game", board: true, home: "🎂",
+          { type: "answer", id: "f-p2", skill: "S", title: "Party board game", board: true, home: "🎂", sNot: true,
             intro: "Kim asks. Answer: Yes, she is. No, it hasn't… Get to the cake!",
             items: [
               { s: "she", img: "ph-mei",   q: "Is she beautiful?",          short: "Yes, she is." },

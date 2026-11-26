@@ -154,7 +154,7 @@
           { type: "choose", id: "g-p1", skill: "R", title: "Read and choose",
             intro: "Read the sentence. Tap the right picture!",
             items: [
-              read1("I've got a small nose.", "smallnose", "bignose", "smallmouth"),
+              read1("I've got a small nose.", "smallnose", "bignose", "smallfeet"),   /* not smallmouth: that card shows a small nose too; not smallhands: already the distractor in 3 items (QA 2026-11-26) */
               read1("It's got a big head.", "robot-bighead", "robot-smallhead", "bigarms"),
               read1("She's got two big hands.", "bighands", "smallhands", "bigfeet"),
               read1("He's got two small eyes.", "smalleyes", "bigeyes", "smallnose"),

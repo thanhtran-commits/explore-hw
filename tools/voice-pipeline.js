@@ -2,7 +2,7 @@
  * Needs window.__VP = { unit:"I", lines:[{id, voice:"kim"|"narrator", text}] } set first.
  * One click: ElevenLabs makes every line → page measures pace and re-makes off-pace lines with an adjusted
  * `speed` (no time-stretching afterwards, so no echo) → Gemini listens for mispronunciations → bad takes are
- * re-made (max 3 takes) → one result file is downloaded to ~/Downloads (explore-voice-<unit>.json).
+ * re-made (max 3 takes; not when Gemini names no problem — then flagged for a human) → one result file is downloaded to ~/Downloads (explore-voice-<unit>.json).
  * Keys: typed by the user, optionally remembered in this browser's localStorage (key "explore-vp-keys").
  */
 (() => {
@@ -12,6 +12,13 @@
   const VOICES = { kim: { id: "XXphLKNRxvJ1Qa95KBhX", speed: 0.95 }, narrator: { id: "jkUnCsbErmJrcbWk1Hmh", speed: 0.88 } };
   const MODELS = ["gemini-pro-latest", "gemini-flash-latest"];   // aliases: Google retires named versions (2.5/3-pro were gone by 11-17)
   const MAX_TAKES = 3;
+  /* start speed by voice + line length (syllables): medians of the speed that hit TARGET in Units G, H, I (526 lines, 2026-11-26).
+   * ElevenLabs reads short lines slowly (→ start fast) and 5–11-syllable narrator lines fast (→ start ~0.71); the old one-speed-per-voice start missed, so most lines needed a
+   * second (speed) take — Unit G: 336 lines → 583 calls. 1–2 syllable lines: pace can't be measured reliably → no speed re-make. */
+  const START = { narrator: [[1, 1.2], [2, 0.99], [4, 0.82], [11, 0.71], [17, 0.82], [999, 0.83]], kim: [[1, 1.2], [2, 0.93], [4, 0.92], [7, 0.8], [11, 0.85], [999, 0.92]] };
+  const syl = (text) => text.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean)
+    .reduce((n, w) => { let v = (w.replace(/'/g, "").replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "").match(/[aeiouy]{1,2}/g) || []).length; return n + Math.max(1, v); }, 0);
+  const startSpeed = (voice, n) => (START[voice] || [[999, VOICES[voice].speed]]).find(([max]) => n <= max)[1];
 
   document.title = "EXPLORE · Voice Pipeline";
   const sty = document.createElement("style");
@@ -27,7 +34,7 @@ tr.ok td.s{color:#2a8a3e}tr.warn{background:#fff1f0}tr.warn td.s{color:#c0392b;f
 <div class="row"><label>ElevenLabs key <input type="password" id="kEL" autocomplete="off"></label><label>Gemini key <input type="password" id="kGM" autocomplete="off"></label>
 <label><input type="checkbox" id="rem" checked> Nhớ key trên máy này</label></div>
 <div class="row"><button id="run">▶ Run</button><div id="bar"><i></i></div><span id="st"></span></div>
-<small>Tự tạo giọng → chỉnh tốc độ → Gemini kiểm tra phát âm → tạo lại câu lỗi (tối đa ${MAX_TAKES} lần) → tự tải file kết quả về Downloads.</small></header>
+<small>${LINES.reduce((k, l) => k + l.text.length, 0).toLocaleString()} ký tự (1 lượt) · Tự tạo giọng → chỉnh tốc độ → Gemini kiểm tra phát âm → tạo lại câu lỗi (tối đa ${MAX_TAKES} lần) → tự tải file kết quả về Downloads.</small></header>
 <table><thead><tr><th>#</th><th>Giọng</th><th>Câu</th><th>Trạng thái</th><th>Tốc độ</th><th>Gemini nghe thấy / lỗi</th><th>Nghe</th></tr></thead><tbody id="tb"></tbody></table>`;
   const $ = (s) => document.querySelector(s), st = (t) => ($("#st").textContent = t);
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
@@ -35,7 +42,7 @@ tr.ok td.s{color:#2a8a3e}tr.warn{background:#fff1f0}tr.warn td.s{color:#c0392b;f
 
   const R = {}; window.__VPR = R;
   LINES.forEach((l) => {
-    R[l.id] = { ...l, state: "", rate: 0, speed: VOICES[l.voice].speed, takes: 0, heard: "", issues: [], b64: null };
+    R[l.id] = { ...l, state: "", rate: 0, speed: startSpeed(l.voice, syl(l.text)), takes: 0, heard: "", issues: [], b64: null };
     const tr = document.createElement("tr"); tr.id = "r" + l.id;
     tr.innerHTML = `<td>${l.id}</td><td>${l.voice}</td><td>${esc(l.text)}</td><td class="s">–</td><td class="v"></td><td class="h"></td><td class="a"></td>`;
     $("#tb").append(tr);
@@ -50,8 +57,6 @@ tr.ok td.s{color:#2a8a3e}tr.warn{background:#fff1f0}tr.warn td.s{color:#c0392b;f
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const b64 = (buf) => { let s = "", u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
-  const syl = (text) => text.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean)
-    .reduce((n, w) => { let v = (w.replace(/'/g, "").replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "").match(/[aeiouy]{1,2}/g) || []).length; return n + Math.max(1, v); }, 0);
   const AC = new (window.AudioContext || window.webkitAudioContext)();
   async function speechSeconds(buf) {           // length from first to last sound above -40 dB
     const a = await AC.decodeAudioData(buf.slice(0)), d = a.getChannelData(0), th = 0.01, sr = a.sampleRate;
@@ -101,7 +106,7 @@ Return JSON: {"heard": "<what you literally hear; spell misheard words the way t
     for (let t = 0; t < MAX_TAKES; t++) {
       let buf = await tts(x, x.speed, stab[t]); x.takes++;
       let rate = n / (await speechSeconds(buf));
-      if (!/…/.test(x.text) && Math.abs(rate / TARGET - 1) > TOL && !((x.speed <= 0.7 && rate < TARGET) || (x.speed >= 1.2 && rate > TARGET))) {   // lines with "…" pause on purpose: leave them   // off pace → one re-make at a corrected speed
+      if (n > 2 && !/…/.test(x.text) && Math.abs(rate / TARGET - 1) > TOL && !((x.speed <= 0.7 && rate < TARGET) || (x.speed >= 1.2 && rate > TARGET))) {   // lines with "…" pause on purpose: leave them   // off pace → one re-make at a corrected speed
         x.speed = Math.min(1.2, Math.max(0.7, x.speed * TARGET / rate));
         buf = await tts(x, x.speed, stab[t]); x.takes++; rate = n / (await speechSeconds(buf));
       }
@@ -109,7 +114,7 @@ Return JSON: {"heard": "<what you literally hear; spell misheard words the way t
       const score = c.issues.length + (c.bad ? 1 : 0) + (/…/.test(x.text) ? 0 : Math.abs(rate / TARGET - 1));
       if (!best || score < best.score) best = { score, data, buf, rate, c };
       x.rate = rate; x.heard = c.heard; x.issues = c.issues; paint(id);
-      if (!c.bad) break;
+      if (!c.bad || !c.issues.length) break;   /* "not ok" with no word named (Unit G u046): a re-make won't fix what nobody can name → keep, flag for a human ear */
     }
     x.b64 = best.data; x.rate = best.rate; x.heard = best.c.heard; x.issues = best.c.issues;
     x.state = best.c.bad ? "warn" : "ok";

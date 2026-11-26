@@ -172,7 +172,7 @@
            * New pairs, not the class ones. Model = "He is small." (full form, slides p.36–38) */
           { type: "answer", id: "g-p2", skill: "S", title: "Pick and say",
             intro: "Look at the guest in colour. Say a full sentence: He is… She is… It is…",
-            moreLine: "Good! Now say the full sentence!",
+            moreLine: "Good! Now say the full sentence!", whoLine: "A boy: he. A girl: she. A monster: it!",   /* "He is tall." for a girl → this, not "Full sentence, please!" */
             items: [
               { s: "he",  img: "ph-small",     foods: ["small"],     alsoOk: ["young", "short"],      q: "Look at him!" },
               { s: "she", img: "ph-jeans-hana", foods: ["tall"],      alsoOk: ["young", "beautiful"],  q: "Look at her!" },
@@ -221,7 +221,7 @@
             intro: "Who is the secret guest? Listen to two questions and two answers. Then tap the guest!",
             items: [
               secret("kai",  ["ken", "bao", "hana"],  ["Is he old?", "No, he isn't."],   ["Is he big?", "Yes, he is."]),
-              secret("an",   ["lan", "yuna", "ken"],  ["Is she young?", "Yes, she is."], ["Is she tall?", "No, she isn't."]),
+              secret("hana", ["lan", "yuna", "ken"],  ["Is she young?", "Yes, she is."], ["Is she tall?", "No, she isn't."]),   /* Hana, not An: An and Yuna look the same height (QA 2026-11-26) */
               secret("yuna", ["hana", "ken", "momo"], ["Is she short?", "No, she isn't."], ["Is she young?", "Yes, she is."]),
               secret("momo", ["mei", "kai", "bao"],   ["Is it big?", "Yes, it is."],     ["Is it ugly?", "Yes, it is."]),
               secret("jin",  ["ken", "bao", "kai"],   ["Is he young?", "Yes, he is."],   ["Is he tall?", "Yes, he is."]),
@@ -229,7 +229,7 @@
             ] },
 
           /* P2 · Speaking — Answer Kim (HW Ex9): short answers, he / she / it, yes and no mixed. "Yes, she's." is not accepted */
-          { type: "answer", id: "f-p2", skill: "S", title: "Answer Kim",
+          { type: "answer", id: "f-p2", skill: "S", title: "Answer Kim", sNot: true,   /* "No, she's not." counts too */
             intro: "Kim asks you a question. Answer: Yes, she is. Or: No, he isn't.",
             items: [
               { s: "she", img: "ph-jeans-hana", q: "Is she short?",     short: "No, she isn't." },

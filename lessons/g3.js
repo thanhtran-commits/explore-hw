@@ -168,7 +168,7 @@
           /* P2 · Speaking — Look and say (Ex9 round 1) + "It's you!" (instead of the My body video): has / have + got + the part */
           { type: "answer", id: "g-p2", skill: "S", title: "Look and say",
             intro: "Look at the card. Who is it? Say a full sentence: He's got… She's got… It's got…",
-            moreLine: "Good! Now say the full sentence!",
+            moreLine: "Good! Now say the full sentence!", whoLine: "A boy: he. A girl: she. A teddy: it!",
             items: [
               { s: "he",  img: "gc-boy-eyes",   foods: ["eyes"],  q: "Look at him!" },
               { s: "she", img: "gc-girl-arms",  foods: ["arms"],  q: "Look at her!" },
