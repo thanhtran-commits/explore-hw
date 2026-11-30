@@ -58,11 +58,12 @@ button{padding:10px 22px;border-radius:10px;border:0;background:#2f7f5c;color:#f
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const S = J.style;
   function promptOf(it) {
-    if (it.kind === "costume") return S.costume.replace("{what}", it.what) + it.prompt + "\n\n" + S.obj;
+    /* a kind with its own style line (H: costume, G: monster) = that line + the prompt + the object style */
+    if (it.kind !== "bg" && it.kind !== "obj" && S[it.kind]) return S[it.kind].replace("{what}", it.what || "") + it.prompt + "\n\n" + S.obj;
     if (it.kind === "obj") return it.prompt + "\n\n" + S.obj;
     return it.prompt + "\n\n" + S.bg;
   }
-  const checksOf = (it) => (it.kind === "bg" ? J.check.bg : J.check.obj).concat([`It shows: ${it.shows}.`], it.extraCheck || []);
+  const checksOf = (it) => (it.kind === "bg" ? J.check.bg : J.check.obj.concat((it.kind !== "obj" && J.check[it.kind]) || [])).concat([`It shows: ${it.shows}.`], it.extraCheck || []);
   const aspectOf = (it) => it.aspect || "1:1", sizeOf = (it) => it.size || "1K";
 
   async function gem(models, idx, body) {

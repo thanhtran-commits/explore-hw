@@ -14,6 +14,7 @@
 (function () {
   const cart = (id, name) => ({ id, img: "assets/unit-i/cart-" + id + ".webp", name });
   const costume = (id, name) => ({ id, img: "assets/unit-h/costume-" + id + ".webp", name });
+  const monster = (id, name) => ({ id, img: "assets/unit-g/monster-" + id + ".webp", name });   /* Unit G: friendly monster guests, each shows a look / body word (unit language: no "beautiful" for it, numbers only a / two) */
   window.CATALOG = {
     splash: { bg: "assets/unit-i/bg-unit.webp" },
     units: [
@@ -24,15 +25,27 @@
       { id: "E", title: "Transportation", nick: "Transport", badge: "🚌" },
       { id: "F", title: "People around us", nick: "People", badge: "👪" },
       {
-        /* Unit G — in progress (G1, G2 built 2026-11-24, G3, G4, G5 2026-11-25 on branch unit-g). No unit backgrounds / rewards / logo yet (Image Pipeline). */
+        /* Unit G — G1, G2 built 2026-11-24, G3, G4, G5 2026-11-25 on branch unit-g; backgrounds (slides), 20 monster guests, party room + logo (Image Pipeline) 2026-11-30. */
         id: "G", title: "Appearance & body", nick: "Looks", badge: "👀", ready: true,
-        cover: "assets/g1/img/scene-main.webp",
+        cover: "assets/g1/img/scene-main.webp", bg: "assets/unit-g/bg-unit.webp",
+        logo: { img: "assets/unit-g/logo.webp", text: "LOOKS" },
+        street: { img: "assets/unit-g/street.webp", title: "My Monster Party",
+          spots: [[12.76, 82.9], [31.43, 83.3], [50.21, 83.5], [68.8, 83.3], [87.63, 83.9]], cart: { w: 20, base: 1.6 } },
+        rewardPrompt: "Pick a monster friend for the party!",
+        rewardButton: "INVITE TO MY PARTY",
+        rewardGoal: "Fill all 5 spots to get the *Looks logo*!",
+        logoSay: "Hooray! You got the Looks logo!",   /* not "You finished Looks!": "Looks" alone can sound like the verb (QA 11-30) */
         lessons: [
-          { id: "G1", title: "Describing characters", skills: ["L", "S"], file: "lessons/g1.js", ready: true, cover: "assets/g1/img/scene-album.webp" },
-          { id: "G2", title: "Read and write: looks", skills: ["R", "W"], file: "lessons/g2.js", ready: true, cover: "assets/g2/img/ph-bigman.webp" },
-          { id: "G3", title: "Body parts", skills: ["L", "S"], file: "lessons/g3.js", ready: true, cover: "assets/g3/img/scene-body.webp" },
-          { id: "G4", title: "Read and write: body", skills: ["R", "W"], file: "lessons/g4.js", ready: true, cover: "assets/g4/img/ph-robots.webp" },
-          { id: "G5", title: "Party guests: revision", skills: ["L", "S", "R", "W"], file: "lessons/g5.js", review: true, ready: true, cover: "assets/g5/img/scene-bags.webp" }
+          { id: "G1", title: "Describing characters", skills: ["L", "S"], file: "lessons/g1.js", ready: true, cover: "assets/g1/img/scene-album.webp", bg: "assets/unit-g/bg-g1.webp",
+            rewards: [monster("tall", "Tall monster"), monster("small", "Small monster"), monster("big", "Big monster"), monster("short", "Short monster")] },
+          { id: "G2", title: "Read and write: looks", skills: ["R", "W"], file: "lessons/g2.js", ready: true, cover: "assets/g2/img/ph-bigman.webp", bg: "assets/unit-g/bg-g2.webp",
+            rewards: [monster("old", "Old monster"), monster("young", "Young monster"), monster("flower", "Flower monster"), monster("silly", "Silly monster")] },
+          { id: "G3", title: "Body parts", skills: ["L", "S"], file: "lessons/g3.js", ready: true, cover: "assets/g3/img/scene-body.webp", bg: "assets/unit-g/bg-g3.webp",
+            rewards: [monster("eyes", "Big eyes"), monster("ears", "Big ears"), monster("head", "Big head"), monster("hair", "Rainbow hair")] },
+          { id: "G4", title: "Read and write: body", skills: ["R", "W"], file: "lessons/g4.js", ready: true, cover: "assets/g4/img/ph-robots.webp", bg: "assets/unit-g/bg-g4.webp",
+            rewards: [monster("oneeye", "A big eye"), monster("feet", "Big feet"), monster("mouth", "Big mouth"), monster("nose", "Big nose")] },
+          { id: "G5", title: "Party guests: revision", skills: ["L", "S", "R", "W"], file: "lessons/g5.js", review: true, ready: true, cover: "assets/g5/img/scene-bags.webp", bg: "assets/unit-g/bg-g5.webp",
+            rewards: [monster("heads", "Two heads"), monster("arms", "Big arms"), monster("hands", "Big hands"), monster("robot", "Robot")] }
         ]
       },
       {
