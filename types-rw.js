@@ -345,7 +345,7 @@
     const card = h("div", { class: "px-obj sortpic" }, pic);
     const left = h("div", { class: "px-left" });
     const trayEls = {};
-    const traysEl = h("div", { class: "px-trays" });
+    const traysEl = h("div", { class: "px-trays" + (step.trays.length === 4 ? " n4" : "") });   /* 4 trays (F2 man / woman / boy / girl): one row, 2 × 2 on a narrow phone */
     step.trays.forEach((t) => {
       const n = h("span", { class: "px-tcount" }, "");
       const name = h("span", { class: "px-tname" }, step.nameAfter ? "?" : t.label);

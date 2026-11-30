@@ -1049,7 +1049,9 @@
     const root = h("div", { class: "st st-explore" });
     main.append(root);
     const cam = camera(root);
-    const heard = new Set(), all = Object.keys(L.words), visited = new Set();
+    /* the words of the carts only (F2 also keeps sorting cards / gap words in L.words) — same list as before when every word is on a cart */
+    const onCart = new Set(L.street.carts.flatMap((c) => c.foods));
+    const heard = new Set(), all = Object.keys(L.words).filter((w) => onCart.has(w)), visited = new Set();
     const total = all.length;
     /* bar: icons of the words heard (empty dots for the rest), ≤ 6 per row; tap → every word */
     const cols = total <= 6 ? total : Math.ceil(total / 2);
