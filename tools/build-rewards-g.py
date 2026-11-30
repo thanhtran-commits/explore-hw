@@ -37,6 +37,21 @@ def cutout(im, thr=205, flat_max=24):
 
 os.makedirs(out, exist_ok=True)
 mons = {k: cutout(v) for k, v in pics.items() if k.startswith("m-")}
+# per-item floor clean-up: in the bottom part of the subject (fraction of its height), clear every light grey / white pixel even when
+# it is not connected to the border (a floor shadow joining the feet leaves a white gap between the legs). Orange toes etc. stay.
+FLOOR = {"m-short": 0.2}
+for k, f in FLOOR.items():
+    im = mons[k]
+    b = im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
+    px = im.load()
+    for y in range(round(b[3] - (b[3] - b[1]) * f), im.size[1]):
+        for x in range(im.size[0]):
+            r, g, bl, a = px[x, y]
+            if a and min(r, g, bl) >= 150 and max(r, g, bl) - min(r, g, bl) <= 45:   # warm grey shadow / white gap
+                px[x, y] = (r, g, bl, 0)
+    al = im.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))   # no 1 px light halo on the cut
+    al = ImageChops.darker(al, im.getchannel("A"))
+    im.putalpha(al)
 # per-item size fix (fraction of the drawn frame height) when the drawing missed the asked size: G1 'small' must stay clearly smaller than 'short'
 SIZE = {"m-small": 0.42}
 # common scale: the tallest / widest monster fills 588 px high or 588 px wide; every monster uses that same scale

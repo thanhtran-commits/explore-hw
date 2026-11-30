@@ -41,11 +41,11 @@
           { id: "G2", title: "Read and write: looks", skills: ["R", "W"], file: "lessons/g2.js", ready: true, cover: "assets/g2/img/ph-bigman.webp", bg: "assets/unit-g/bg-g2.webp",
             rewards: [monster("old", "Old monster"), monster("young", "Young monster"), monster("flower", "Flower monster"), monster("silly", "Silly monster")] },
           { id: "G3", title: "Body parts", skills: ["L", "S"], file: "lessons/g3.js", ready: true, cover: "assets/g3/img/scene-body.webp", bg: "assets/unit-g/bg-g3.webp",
-            rewards: [monster("eyes", "Big eyes"), monster("ears", "Big ears"), monster("head", "Big head"), monster("hair", "Rainbow hair")] },
+            rewards: [monster("eyes", "Two big eyes"), monster("ears", "Two big ears"), monster("head", "A big head"), monster("hair", "Rainbow hair")] },
           { id: "G4", title: "Read and write: body", skills: ["R", "W"], file: "lessons/g4.js", ready: true, cover: "assets/g4/img/ph-robots.webp", bg: "assets/unit-g/bg-g4.webp",
-            rewards: [monster("oneeye", "A big eye"), monster("feet", "Big feet"), monster("mouth", "Big mouth"), monster("nose", "Big nose")] },
+            rewards: [monster("oneeye", "A big eye"), monster("feet", "Two big feet"), monster("mouth", "A big mouth"), monster("nose", "A big nose")] },
           { id: "G5", title: "Party guests: revision", skills: ["L", "S", "R", "W"], file: "lessons/g5.js", review: true, ready: true, cover: "assets/g5/img/scene-bags.webp", bg: "assets/unit-g/bg-g5.webp",
-            rewards: [monster("heads", "Two heads"), monster("arms", "Big arms"), monster("hands", "Big hands"), monster("robot", "Robot")] }
+            rewards: [monster("heads", "Two heads"), monster("arms", "Two big arms"), monster("hands", "Two big hands"), monster("robot", "Robot")] }
         ]
       },
       {

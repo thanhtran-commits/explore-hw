@@ -407,6 +407,7 @@
   function showUnit(uid) {
     const u = CAT.units.find((x) => x.id === uid);
     if (!u || !u.ready) return showUnits();
+    lastUnit = uid;
     screen("unit");
     try { history.replaceState(null, "", "#unit-" + uid.toLowerCase()); } catch (e) {}
     const scroller = h("div", { class: "nv-scroll" });
@@ -1973,6 +1974,7 @@
   async function showUnitPage(uid, o = {}) {
     const u = CAT.units.find((x) => x.id === uid);
     if (!u || !u.street) return showPassport();
+    lastUnit = uid;
     screen("street");
     try { history.replaceState(null, "", "#passport-" + uid.toLowerCase()); } catch (e) {}
     const run = runId, S = u.street, ls = u.lessons || [];
@@ -2125,9 +2127,13 @@
   }
 
   /* ---- teachers / testers: fill fake progress (☰ menu; #reward-test). mode: "almost" = L1–L4 done, L5 one step short · "all" · "clear" ---- */
-  async function demoProgress(mode) {
-    const u = CAT.units.find((x) => x.street && x.ready);
+  let lastUnit = null;   /* the unit the learner / teacher was last in (unit path, its passport page or one of its lessons) */
+  const demoUnit = (uid) => { const ok = (x) => x && x.street && x.ready; const by = (id) => CAT.units.find((x) => x.id === id);
+    return [by(uid), by(lastUnit)].find(ok) || CAT.units.find(ok); };
+  async function demoProgress(mode, uid) {
+    const u = demoUnit(uid);
     if (!u) return;
+    lastUnit = u.id;   /* the menu after #reward-test-<u> names the unit just filled */
     try { localStorage.removeItem(Rewards.key); } catch (e) {}
     Rewards.d = null; Rewards.load();
     const PCT = [[95, 80, 60], [92, 96, 75], [65, 90, 93], [85, 72, 98], [94, 88, 91]];
@@ -2160,6 +2166,7 @@
   async function openLesson(lid, stepId) {
     const meta = lessonMeta(lid);
     if (!meta || !meta.ready) return showUnits();
+    lastUnit = meta.unit.id;
     pickLater.delete(lid);   /* a skipped reward pick is offered again on this visit */
     if (L.id !== lid) {
       const p = await packOf(lid);
@@ -2215,7 +2222,8 @@
     if (hsh === "passport") return showPassport();
     const pp = hsh.match(/^passport-([a-j])$/);
     if (pp) return showUnitPage(pp[1].toUpperCase(), { back: showPassport });
-    if (hsh === "reward-test") return demoProgress("almost").then(showPassport);
+    const rt = hsh.match(/^reward-test(?:-([a-j]))?$/);
+    if (rt) return demoProgress("almost", rt[1] && rt[1].toUpperCase()).then(showPassport);
     showUnits();
   }
 
@@ -2236,7 +2244,8 @@
       m.append(h("button", { type: "button", onclick: () => { try { localStorage.removeItem(Store.key); } catch (e) {} Results.data = {}; close(); showMap(); } }, "↺ Xoá kết quả & làm lại từ đầu"));
       m.append(h("button", { type: "button", onclick: () => { close(); showVoices(); } }, "🎧 Nghe audio (GV)"));
     }
-    m.append(h("small", {}, "Thử phần thưởng (GV): điền tiến độ giả cho Unit I."),
+    const du = demoUnit();
+    if (du) m.append(h("small", {}, `Thử phần thưởng (GV): điền tiến độ giả cho Unit ${du.id} · ${du.title}. Muốn unit khác: mở unit đó trước.`),
       h("button", { type: "button", onclick: demo("almost") }, "🧪 Demo: L1–L4 xong, L5 còn bước cuối"),
       h("button", { type: "button", onclick: demo("all") }, "🧪 Demo: xong cả 5 lesson (có logo)"),
       h("button", { type: "button", onclick: demo("clear") }, "🧪 Demo: xoá hết tiến độ & phần thưởng"));
