@@ -22,7 +22,18 @@
       { id: "C", title: "At the farm", nick: "The farm", badge: "🐄" },
       { id: "D", title: "Unit D", badge: "📦" },
       { id: "E", title: "Transportation", nick: "Transport", badge: "🚌" },
-      { id: "F", title: "People around us", nick: "People", badge: "👪" },
+      {
+        /* Unit F (F1 built 2026-11-26 on branch unit-f; F2–F5 next). No unit backgrounds / rewards / logo yet (Image Pipeline after the lessons). */
+        id: "F", title: "People around us", nick: "People", badge: "👪", ready: true,
+        cover: "assets/f1/img/scene-main.webp",
+        lessons: [
+          { id: "F1", title: "Family members", skills: ["L", "S"], file: "lessons/f1.js", ready: true, cover: "assets/f1/img/scene-family.webp", bg: "assets/f1/img/scene-room.webp" },
+          { id: "F2", title: "Read and write: family & people", skills: ["R", "W"], file: "lessons/f2.js" },
+          { id: "F3", title: "How are they?", skills: ["L", "S"], file: "lessons/f3.js" },
+          { id: "F4", title: "Read and write: feelings", skills: ["R", "W"], file: "lessons/f4.js" },
+          { id: "F5", title: "Who? How? Is…?", skills: ["L", "S", "R", "W"], file: "lessons/f5.js", review: true }
+        ]
+      },
       {
         /* Unit G — in progress (G1, G2 built 2026-11-24, G3, G4, G5 2026-11-25 on branch unit-g). No unit backgrounds / rewards / logo yet (Image Pipeline). */
         id: "G", title: "Appearance & body", nick: "Looks", badge: "👀", ready: true,

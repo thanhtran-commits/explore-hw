@@ -17,9 +17,9 @@ const SUF = UNIT && UNIT !== "i" ? "-" + UNIT : "";
 const out = new Map();   // key "voice|text"
 const add = (voice, text) => { if (!text) return; text = String(text).replace(/\s+/g, " ").trim(); if (text) out.set(voice + "|" + text, { voice, text }); };
 const sayLine = (l, def = "narrator") => { if (!l) return; if (typeof l === "string") add(def, l); else if (l.text) add(l.who || def, l.text); };
-const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" }, PR = { he: "He", she: "She", it: "It", i: "I" };
+const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm", they: "They're", we: "We're", you: "You're" }, PR = { he: "He", she: "She", it: "It", i: "I" };
 /* Unit G (engine answer): adjective words → "He is big." · got words → "He's got two hands." / "I've got…" */
-const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" }, PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
+const FULL = { he: "He is", she: "She is", it: "It is", i: "I am", they: "They are", we: "We are", you: "You are" }, PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
 
 /* engine + add-on types: fixed lines Kim says */
 ["Great!", "Well done!", "Super!", "Yes!", "Listen!", "Good job!", "Super listening!", "Super reading!", "Super spelling!", "Great sentences!", "Great answer!",
@@ -60,17 +60,20 @@ for (const id of lessons) {
       if (s.type === "build") sayLine(it.say || { text: it.tiles.join(" ").replace(/\s+([.,?!])/g, "$1"), who: it.who });
       if (s.type === "answer") {
         add("kim", it.q);
+        if (it.beLine || s.beLine) add("kim", it.beLine || s.beLine);   /* F1: the hint when the pronoun / BE is wrong */
         const join = (fs2) => fs2.map(label).join(" and ");
         /* the same verb as the engine's vOf: adj (G1 "big") → none · otherwise the word's verb (got, wearing…) · default eating */
-        const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");
-        const parts = it.short ? [] : it.parts || [{ verb: it.verb || vOf((it.foods || it.plate)[0]), foods: it.foods || it.plate }];
-        const sent = (p) => (p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`);
-        add("narrator", it.short || parts.map(sent).join(" "));
+        const vOf = (f) => (L.words[f].adj || L.words[f].be ? "" : L.words[f].verb || "eating");   /* be (F1 family words): "He is Eva's father." */
+        const fs0 = it.foods || it.plate || [];
+        const parts = it.short ? [] : it.parts || [{ verb: it.verb != null ? it.verb : fs0.length ? vOf(fs0[0]) : "", foods: fs0 }];
+        const own = (fs2) => (it.owner ? it.owner + " " : "") + join(fs2);
+        const sent = (p) => (p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : p.foods.length ? `${FULL[it.s]} ${own(p.foods)}.` : `${FULL[it.s]}!`);
+        add("narrator", it.model || it.short || parts.map(sent).join(" "));
         /* the "full sentence, please" hint uses the verb of the first thing (engine: answer judge) */
         const pv = parts.length ? parts[0].verb : "";
-        if (!it.short) add("kim", pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`);
+        if (!it.short && !(it.beLine || s.beLine)) add("kim", pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`);
         /* short answers: the hint "Say: Yes, it has!" / "Say: No, he isn't!" (engine: judgeShort — is or has from the model answer) */
-        if (it.short) { const aux = /\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is"; add("kim", it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${aux}!` : `Say: No, ${it.s} ${aux}n't!`); }
+        if (it.short) { const aux = /\bhas(n'?t)?\b/i.test(it.short) ? "has" : /\bare(n'?t)?\b/i.test(it.short) ? "are" : "is"; add("kim", it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${aux}!` : `Say: No, ${it.s} ${aux}n't!`); }
       }
     });
     if (s.type === "lid") for (const sub of new Set(s.subjects)) for (const f of s.foods)

@@ -186,7 +186,7 @@ button.px-card:active{transform:translateY(2px)}
 
 /* -- 7. choose: word → pictures (P4) · picture + sentence → ✓ ✗ (P5) · picture → words / sentences · picture + sound → pictures -- */
 .px-word-chip{font-size:max(34px,calc(42 * var(--u)));padding:calc(10 * var(--u)) calc(30 * var(--u));border-radius:16px}
-.px-word-chip.long{font-size:max(28px,calc(34 * var(--u)))}
+.px-word-chip.long{font-size:max(28px,calc(34 * var(--u)));white-space:normal;text-wrap:balance;min-width:0;line-height:1.15}   /* "a green baseball cap" (H5) wraps instead of running off a phone */
 /* a sentence or two (G2 / G4 / G5 "He is short. He is old."): smaller, one line each, wraps on a phone */
 .px-word-chip.sent{font-size:max(22px,calc(30 * var(--u)));line-height:1.3;text-align:left;white-space:normal;min-width:0;padding:calc(10 * var(--u)) calc(22 * var(--u))}
 /* a sound + ✓ ✗ only (no picture): the pair right under the bar, the marks under it (top-anchored, v5) */
