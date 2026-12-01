@@ -1367,15 +1367,23 @@
   const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
   const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
   /* pool: the verbs this step tells apart (default eating / drinking; H3: wearing / holding via step.verbSet) */
-  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"]) {
+  /* F5 Look and tell (step.polarity): a ticked word → "He is tired." · a crossed word → "He isn't happy." (item.neg).
+   * Only steps with polarity check it: a positive answer must have no not / isn't / aren't, a negative one needs pronoun + isn't / aren't / is not / 's not */
+  const NEG_RX = { he: /\bhe (isn'?t|is not|isnt)\b|\bhe ?'?s not\b|\bhes not\b|\bhis not\b/, she: /\bshe (isn'?t|is not|isnt)\b|\bshe ?'?s not\b|\bshes not\b/,
+    it: /\bit (isn'?t|is not|isnt)\b|\bit ?'?s not\b|\bits not\b/, i: /\bi ?'?m not\b|\bi am not\b|\bim not\b/,
+    they: /\b(they|there) (aren'?t|are not|arent)\b|\b(they|there) ?'?re not\b|\btheyre not\b/, we: /\bwe (aren'?t|are not|arent)\b|\bwe ?'?re not\b/, you: /\byou (aren'?t|are not|arent)\b|\byou ?'?re not\b/ };
+  const NOT_RX = /\b(not|isn'?t|aren'?t|isnt|arent)\b/;
+  /* neg: undefined = no polarity check (every lesson before F5) · true / false = the answer must be negative / positive (else "polar") */
+  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"], neg) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
     /* verbs: the -ing words the answer must use (and no other) — "She's drinking ice cream" is the I3/I5 STS Insights error */
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
     const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && pool.filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
     const got = foods.length && foods.every((f) => L.words[f].verb === "got");
-    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
+    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : neg ? NEG_RX[subj].test(t) : BE_RX[subj].test(t) && (neg === undefined || !NOT_RX.test(t)));
     if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
+    if (neg !== undefined && norm.some((t) => (BE_RX[subj].test(t) || NEG_RX[subj].test(t)) && foods.every((f) => has(t, f)))) return "polar";
     if (verbs && norm.some((t) => foods.every((f) => has(t, f)) && !verbOk(t))) return "verb";
     if (norm.some((t) => foods.every((f) => has(t, f)))) return "be";
     if (norm.some((t) => foods.some((f) => has(t, f)))) return "more";
@@ -1825,11 +1833,12 @@
       judge: (alts, it) => {
         /* a short answer has no foods → no verb to check (H5 Let's Play Cards mixes short answers with checkVerb: crashed before) */
         const verbs = step.checkVerb && !it.short ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
-        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet);
+        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet, step.polarity ? !!it.neg : undefined);
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet) === "ok")) return true;
         const pv = it.short ? "" : partsOf(it)[0].verb;   /* got (G3+) · an -ing verb (I, H) · none = an adjective (G1) */
+        if (v === "polar") return it.neg ? step.negLine : step.posLine;   /* F5: the tick / the red line tells which */
         return v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
           : v === "be" ? (step.beLine || it.beLine) ? (it.beLine || step.beLine) : (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : (step.foodLine || "Look at the picture again. Try again!");
