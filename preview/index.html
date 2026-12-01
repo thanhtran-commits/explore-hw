@@ -461,7 +461,12 @@ button.px-card:active{transform:translateY(2px)}
   .px-spell .px-main > :not(.px-head),.px-build .px-main > :not(.px-head),.px-gap .px-main > :not(.px-head),.px-sort .px-main > :not(.px-head){grid-column:2}
   .px-gap .px-ptext{font-size:18px;line-height:1.9}
   .px-spell .px-main > .px-spellhead{width:100%;justify-content:center}
-  .px-gap .px-head .px-pic{display:none}
+  .px-gap:not(.keep-pic) .px-head .px-pic{display:none}
+  /* showPic (F4 Compare the pictures): picture left of the text, the word chips in a narrow right column */
+  .px-gap.keep-pic .px-main{grid-template-columns:minmax(0,1.6fr) minmax(0,.4fr)}
+  .px-gap.keep-pic .px-head{flex-direction:row;align-items:center;gap:12px}
+  .px-gap.keep-pic .px-head .px-pic{flex:0 0 40%;max-width:40%}
+  .px-gap.keep-pic .px-head .px-passage{flex:1;min-width:0}
   .px-gap .px-main{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
   .px-tray{height:88px}
   .px-build .px-main{row-gap:6px}

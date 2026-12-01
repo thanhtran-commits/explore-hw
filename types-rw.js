@@ -412,7 +412,7 @@
    * Tap a word → it fills the blue gap, the next gap turns blue; tap a filled gap to empty it. CHECK when the page is full.
    */
   TYPES.gaptext = function (step, run) {
-    const P = X.practice(step, { cls: "px-gap" });
+    const P = X.practice(step, { cls: "px-gap" + (step.showPic ? " keep-pic" : "") });   /* showPic (F4 Compare the pictures): the picture IS the task → never hidden */
     const pages = step.pages || [{ img: step.img, text: step.text, line: (step.lines || []).join(" ") }];
     const total = pages.reduce((n, pg) => n + (pg.text.match(/\{[^}]+\}/g) || []).length, 0);
     const res = []; let pg = 0, done = 0, state = null, answered = false;

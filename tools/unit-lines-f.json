@@ -1,52 +1,382 @@
 [
  {
-  "voice": "grandpa",
-  "text": "I'm fine, thank you.",
-  "id": "u334"
+  "voice": "kim",
+  "text": "Hooray! You can read and write about feelings!",
+  "id": "u344"
  },
  {
-  "voice": "grandpa",
-  "text": "Okay, okay… I'm tired!",
-  "id": "u335"
+  "voice": "narrator",
+  "text": "boys",
+  "id": "u345"
  },
  {
-  "voice": "tom",
-  "text": "Thirsty? No! Ohhh, my tummy! I'm hungry!",
-  "id": "u336"
+  "voice": "narrator",
+  "text": "girls",
+  "id": "u346"
  },
  {
-  "voice": "dad",
-  "text": "Hungry? No! Grrr! Look at my slipper! I'm angry!",
-  "id": "u337"
+  "voice": "narrator",
+  "text": "babies",
+  "id": "u347"
  },
  {
-  "voice": "grandpa",
-  "text": "Sad? No, Ben. Hmm… I'm tired. So tired!",
-  "id": "u338"
+  "voice": "narrator",
+  "text": "men",
+  "id": "u348"
  },
  {
-  "voice": "mum",
-  "text": "Hot? No, Ben. Brrr! I'm cold! Where is my blanket?",
-  "id": "u339"
+  "voice": "narrator",
+  "text": "women",
+  "id": "u349"
  },
  {
-  "voice": "grandma",
-  "text": "Cold? No! The kitchen is very hot. Phew! I'm hot!",
-  "id": "u340"
+  "voice": "narrator",
+  "text": "children",
+  "id": "u350"
  },
  {
-  "voice": "sam",
-  "text": "No, Ben. Water, please! I'm thirsty!",
-  "id": "u341"
+  "voice": "narrator",
+  "text": "people",
+  "id": "u351"
  },
  {
-  "voice": "lucy",
-  "text": "I'm happy! And you, Ben?",
-  "id": "u342"
+  "voice": "kim",
+  "text": "Hi again! Remember the feelings? Now let's read them!",
+  "id": "u352"
  },
  {
-  "voice": "tom",
-  "text": "No… The party is over. I'm sad.",
-  "id": "u343"
+  "voice": "narrator",
+  "text": "Happy.",
+  "id": "u353"
+ },
+ {
+  "voice": "narrator",
+  "text": "Great. Two thumbs up! Great is not happy.",
+  "id": "u354"
+ },
+ {
+  "voice": "narrator",
+  "text": "Sad.",
+  "id": "u355"
+ },
+ {
+  "voice": "narrator",
+  "text": "Angry.",
+  "id": "u356"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hungry. Angry, hungry… they look the same! Only the start is different.",
+  "id": "u357"
+ },
+ {
+  "voice": "narrator",
+  "text": "Thirsty. Look for the I.",
+  "id": "u358"
+ },
+ {
+  "voice": "narrator",
+  "text": "Tired. I, then E.",
+  "id": "u359"
+ },
+ {
+  "voice": "narrator",
+  "text": "Hot.",
+  "id": "u360"
+ },
+ {
+  "voice": "narrator",
+  "text": "Cold.",
+  "id": "u361"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now, one or more? One boy.",
+  "id": "u362"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two boys! Add an S.",
+  "id": "u363"
+ },
+ {
+  "voice": "narrator",
+  "text": "One girl, two girls.",
+  "id": "u364"
+ },
+ {
+  "voice": "narrator",
+  "text": "One baby, two babies!",
+  "id": "u365"
+ },
+ {
+  "voice": "narrator",
+  "text": "One man.",
+  "id": "u366"
+ },
+ {
+  "voice": "narrator",
+  "text": "Three men! Not mans: men.",
+  "id": "u367"
+ },
+ {
+  "voice": "narrator",
+  "text": "One woman.",
+  "id": "u368"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two women! Women.",
+  "id": "u369"
+ },
+ {
+  "voice": "narrator",
+  "text": "One child.",
+  "id": "u370"
+ },
+ {
+  "voice": "narrator",
+  "text": "Four children! Boys and girls: children.",
+  "id": "u371"
+ },
+ {
+  "voice": "narrator",
+  "text": "One person.",
+  "id": "u372"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two people! People.",
+  "id": "u373"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now tap the rooms. Read the feelings and listen!",
+  "id": "u374"
+ },
+ {
+  "voice": "kim",
+  "text": "Tap a room. Read the word, then tap and listen.",
+  "id": "u375"
+ },
+ {
+  "voice": "kim",
+  "text": "Read the feeling. Tap the right picture!",
+  "id": "u376"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the face. Tap the missing letters!",
+  "id": "u377"
+ },
+ {
+  "voice": "kim",
+  "text": "Look and count. One or more? Tap the right word!",
+  "id": "u378"
+ },
+ {
+  "voice": "narrator",
+  "text": "Look at the boy. The boy is happy.",
+  "id": "u379"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is he sad? No! The boy is not sad.",
+  "id": "u380"
+ },
+ {
+  "voice": "narrator",
+  "text": "Is not… isn't. The boy isn't sad.",
+  "id": "u381"
+ },
+ {
+  "voice": "narrator",
+  "text": "Two boys. They are happy. The boys are not sad. The boys aren't sad!",
+  "id": "u382"
+ },
+ {
+  "voice": "narrator",
+  "text": "And now? The boy isn't happy. He is sad.",
+  "id": "u383"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boys aren't happy. They are sad.",
+  "id": "u384"
+ },
+ {
+  "voice": "narrator",
+  "text": "One: isn't. More than one: aren't. Sad stays sad! Now tap and read!",
+  "id": "u385"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boy is not sad.",
+  "id": "u386"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boy isn't sad.",
+  "id": "u387"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boys are not sad.",
+  "id": "u388"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boys aren't sad.",
+  "id": "u389"
+ },
+ {
+  "voice": "narrator",
+  "text": "The dog is not hot.",
+  "id": "u390"
+ },
+ {
+  "voice": "narrator",
+  "text": "The dog isn't hot.",
+  "id": "u391"
+ },
+ {
+  "voice": "narrator",
+  "text": "The women are not cold.",
+  "id": "u392"
+ },
+ {
+  "voice": "narrator",
+  "text": "The women aren't cold.",
+  "id": "u393"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the picture. The word on top is crossed out. Build the sentence!",
+  "id": "u394"
+ },
+ {
+  "voice": "kim",
+  "text": "One: isn't! More than one: aren't.",
+  "id": "u395"
+ },
+ {
+  "voice": "kim",
+  "text": "Look! The word is crossed out. Say isn't!",
+  "id": "u396"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boy isn't happy.",
+  "id": "u397"
+ },
+ {
+  "voice": "kim",
+  "text": "More than one: aren't!",
+  "id": "u398"
+ },
+ {
+  "voice": "kim",
+  "text": "Look! The word is crossed out. Say aren't!",
+  "id": "u399"
+ },
+ {
+  "voice": "narrator",
+  "text": "The children aren't sad.",
+  "id": "u400"
+ },
+ {
+  "voice": "narrator",
+  "text": "The men aren't angry.",
+  "id": "u401"
+ },
+ {
+  "voice": "narrator",
+  "text": "The boys aren't happy.",
+  "id": "u402"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the picture. Read the sentence. Tap the right word!",
+  "id": "u403"
+ },
+ {
+  "voice": "narrator",
+  "text": "The baby is sad.",
+  "id": "u404"
+ },
+ {
+  "voice": "narrator",
+  "text": "The men are hot.",
+  "id": "u405"
+ },
+ {
+  "voice": "narrator",
+  "text": "The girl isn't sad.",
+  "id": "u406"
+ },
+ {
+  "voice": "narrator",
+  "text": "The children aren't hot.",
+  "id": "u407"
+ },
+ {
+  "voice": "narrator",
+  "text": "The people are tired.",
+  "id": "u408"
+ },
+ {
+  "voice": "narrator",
+  "text": "The dog is cold.",
+  "id": "u409"
+ },
+ {
+  "voice": "narrator",
+  "text": "How is the baby?",
+  "id": "u410"
+ },
+ {
+  "voice": "kim",
+  "text": "The baby is sad.",
+  "id": "u411"
+ },
+ {
+  "voice": "narrator",
+  "text": "How are the men?",
+  "id": "u412"
+ },
+ {
+  "voice": "narrator",
+  "text": "How is the girl?",
+  "id": "u413"
+ },
+ {
+  "voice": "narrator",
+  "text": "How are the children?",
+  "id": "u414"
+ },
+ {
+  "voice": "kim",
+  "text": "They are cold.",
+  "id": "u415"
+ },
+ {
+  "voice": "kim",
+  "text": "Look at the two pictures. The feelings change! Tap the word that fits!",
+  "id": "u416"
+ },
+ {
+  "voice": "narrator",
+  "text": "The man is happy. The women are sad. The babies are cold.",
+  "id": "u417"
+ },
+ {
+  "voice": "narrator",
+  "text": "Now the man isn't happy. The women aren't sad. The babies aren't cold.",
+  "id": "u418"
+ },
+ {
+  "voice": "narrator",
+  "text": "The man is sad. The women are happy. The babies are hot.",
+  "id": "u419"
  }
 ]
