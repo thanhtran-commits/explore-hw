@@ -1,5 +1,5 @@
 /* EXPLORE Voice Pipeline — runs in the user's Chrome (injected into https://example.com by Claude).
- * Needs window.__VP = { unit:"I", lines:[{id, voice:"kim"|"narrator", text}] } set first.
+ * Needs window.__VP = { unit:"I", lines:[{id, voice:"kim"|"narrator"|<a key of voices>, text}], voices?: { key: { id, speed } } } set first.
  * One click: ElevenLabs makes every line → page measures pace and re-makes off-pace lines with an adjusted
  * `speed` (no time-stretching afterwards, so no echo) → Gemini listens for mispronunciations → bad takes are
  * re-made (max 3 takes) → one result file is downloaded to ~/Downloads (explore-voice-<unit>.json).
@@ -10,6 +10,8 @@
   const TARGET = 3.35;                       // syllables/s measured first-to-last sound on the raw take; = the pace of decision #40 (3.45 on the old meter)
   const TOL = 0.08;                          // ±8% is fine
   const VOICES = { kim: { id: "XXphLKNRxvJ1Qa95KBhX", speed: 0.95 }, narrator: { id: "jkUnCsbErmJrcbWk1Hmh", speed: 0.88 } };
+  /* F3 on: character voices for dialogues (window.__VP.voices = { lucy: { id, speed }, … }) */
+  Object.assign(VOICES, VP.voices || {});
   const MODELS = ["gemini-pro-latest", "gemini-flash-latest"];   // aliases: Google retires named versions (2.5/3-pro were gone by 11-17)
   const MAX_TAKES = 3;
 

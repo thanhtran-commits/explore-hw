@@ -1405,7 +1405,7 @@
     P.aa(step.instruction || step.intro);
     function optionsFor(t) {
       const set = [t, L.confusable[t]];
-      const rest = shuffle(Object.keys(L.words).filter((w) => !set.includes(w)));
+      const rest = shuffle((step.pool || Object.keys(L.words)).filter((w) => !set.includes(w)));   /* pool (F3): only the 9 feelings, not the family words */
       while (set.length < step.options) set.push(rest.pop());
       return shuffle(set);
     }

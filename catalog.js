@@ -23,13 +23,13 @@
       { id: "D", title: "Unit D", badge: "📦" },
       { id: "E", title: "Transportation", nick: "Transport", badge: "🚌" },
       {
-        /* Unit F (F1 built 2026-11-26, F2 2026-11-30 on branch unit-f; F3–F5 next). No unit backgrounds / rewards / logo yet (Image Pipeline after the lessons). */
+        /* Unit F (F1 built 2026-11-26, F2 + F3 2026-11-30 on branch unit-f; F4–F5 next). No unit backgrounds / rewards / logo yet (Image Pipeline after the lessons). */
         id: "F", title: "People around us", nick: "People", badge: "👪", ready: true,
         cover: "assets/f1/img/scene-main.webp",
         lessons: [
           { id: "F1", title: "Family members", skills: ["L", "S"], file: "lessons/f1.js", ready: true, cover: "assets/f1/img/scene-family.webp", bg: "assets/f1/img/scene-room.webp" },
           { id: "F2", title: "Read and write: family & people", skills: ["R", "W"], file: "lessons/f2.js", ready: true, cover: "assets/f2/img/party-lila.webp", bg: "assets/f2/img/party-room.webp" },
-          { id: "F3", title: "How are they?", skills: ["L", "S"], file: "lessons/f3.js" },
+          { id: "F3", title: "How are they?", skills: ["L", "S"], file: "lessons/f3.js", ready: true, cover: "assets/f3/img/scene-rooms.webp", bg: "assets/f3/img/scene-room.webp" },
           { id: "F4", title: "Read and write: feelings", skills: ["R", "W"], file: "lessons/f4.js" },
           { id: "F5", title: "Who? How? Is…?", skills: ["L", "S", "R", "W"], file: "lessons/f5.js", review: true }
         ]
