@@ -136,7 +136,7 @@
               hash("boy", "angry", "h-boy-angry", "h-boy-sad2", F3("d-may-angry")),
               hash("woman", "thirsty", "h-woman-thirsty", "h-woman-happy", "h-boy-thirsty"),
               hash("babies", "tired", "h-babies-tired", F4("q-babies"), "h-men-tired"),
-              hash("men", "hot", "h-men-hot", F4("n-men-happy"), "h-woman-hot"),
+              hash("men", "hot", "h-men-hot", "h-men-happy", "h-woman-hot"),
               hash("girl", "hungry", "h-girl-hungry", "h-girl-cold", "h-boy-hungry")
             ] },
 
