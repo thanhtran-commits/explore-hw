@@ -17,7 +17,9 @@ const SUF = UNIT && UNIT !== "i" ? "-" + UNIT : "";
 const out = new Map();   // key "voice|text"
 const add = (voice, text) => { if (!text) return; text = String(text).replace(/\s+/g, " ").trim(); if (text) out.set(voice + "|" + text, { voice, text }); };
 const sayLine = (l, def = "narrator") => { if (!l) return; if (typeof l === "string") add(def, l); else if (l.text) add(l.who || def, l.text); };
-const PRON = { he: "He's", she: "She's", i: "I'm" }, PR = { he: "He", she: "She", i: "I" };
+const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" }, PR = { he: "He", she: "She", it: "It", i: "I" };
+/* Unit G (engine answer): adjective words → "He is big." · got words → "He's got two hands." / "I've got…" */
+const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" }, PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
 
 /* engine + add-on types: fixed lines Kim says */
 ["Great!", "Well done!", "Super!", "Yes!", "Listen!", "Good job!", "Super listening!", "Super reading!", "Super spelling!", "Great sentences!", "Great answer!",
@@ -44,7 +46,7 @@ for (const id of lessons) {
   Object.values(L.words).forEach((w) => { if (!w.audio && !w.phrase) add("narrator", w.label); });   /* phrase: answer-only words (H5 "a red T-shirt") */
   for (const b of L.blocks) for (const s of b.steps) {
     add("kim", s.intro); add("kim", s.instruction); add("kim", s.doneLine);
-    add("kim", s.ask); add("kim", s.verbLine); add("kim", s.moreLine); add("kim", s.foodLine);   /* say: Kim's question · answer: hints */
+    add("kim", s.ask); add("kim", s.verbLine); add("kim", s.moreLine); add("kim", s.foodLine); add("kim", s.whoLine);   /* say: Kim's question · answer: hints */
     (s.rounds || []).forEach((r) => { add("narrator", r.q); add("kim", r.a); });   /* names: question, then Kim's answer */
     if (s.type === "done") add("kim", s.title);
     (s.cues || []).forEach((c) => sayLine(c.line));
@@ -55,14 +57,21 @@ for (const id of lessons) {
       if (s.type === "pick") sayLine(it.say);
       [].concat(it.after || []).forEach((l) => sayLine(l));
       if (it.whyWrong) Object.values(it.whyWrong).forEach((t) => add("kim", t));
+      add("kim", it.whoLine);   /* answer: per-item he/she/it hint (G5 robot) */
       if (s.type === "build") sayLine(it.say || { text: it.tiles.join(" ").replace(/\s+([.,?!])/g, "$1"), who: it.who });
       if (s.type === "answer") {
         add("kim", it.q);
         const join = (fs2) => fs2.map(label).join(" and ");
-        const parts = it.short ? [] : it.parts || [{ verb: it.verb || L.words[(it.foods || it.plate)[0]].verb || "eating", foods: it.foods || it.plate }];
-        add("narrator", it.short || parts.map((p) => `${PRON[it.s]} ${p.verb} ${join(p.foods)}.`).join(" "));
+        /* the same verb as the engine's vOf: adj (G1 "big") → none · otherwise the word's verb (got, wearing…) · default eating */
+        const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");
+        const parts = it.short ? [] : it.parts || [{ verb: it.verb || vOf((it.foods || it.plate)[0]), foods: it.foods || it.plate }];
+        const sent = (p) => (p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`);
+        add("narrator", it.short || parts.map(sent).join(" "));
         /* the "full sentence, please" hint uses the verb of the first thing (engine: answer judge) */
-        if (!it.short) add("kim", `Full sentence, please! ${PRON[it.s]} ${parts[0].verb}…`);
+        const pv = parts.length ? parts[0].verb : "";
+        if (!it.short) add("kim", pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`);
+        /* short answers: the hint "Say: Yes, it has!" / "Say: No, he isn't!" (engine: judgeShort — is or has from the model answer) */
+        if (it.short) { const aux = /\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is"; add("kim", it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${aux}!` : `Say: No, ${it.s} ${aux}n't!`); }
       }
     });
     if (s.type === "lid") for (const sub of new Set(s.subjects)) for (const f of s.foods)

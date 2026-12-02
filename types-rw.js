@@ -95,7 +95,11 @@
         }
       } else if (p.text) {
         spk = P.speaker("sm", spkPlay);
-        head.className = "px-head row"; head.append(spk, h("span", { class: "px-chip px-word-chip" + (plain(p.text).length > 11 ? " long" : ""), html: marked(p.text) }));   /* long: "a baseball cap" fits a phone */
+        /* a sentence (G4 "It's got a big head.") or two (G2 "He is short. He is old."): one line each, smaller (class "sent");
+           a long word / label ("a baseball cap", H) → "long"; a short word is unchanged */
+        const sents = String(p.text).split(/(?<=[.!?])\s+/), isSent = sents.length > 1 || /[.!?]$/.test(String(p.text).trim());
+        const size = isSent ? " long sent" : plain(p.text).length > 11 ? " long" : "";   /* long: "a baseball cap" fits a phone */
+        head.className = "px-head row"; head.append(spk, h("span", { class: "px-chip px-word-chip" + size, html: sents.map(marked).join("<br>") }));
       } else if (marks && [].concat(p.say || []).length === 2) {
         /* sound only, a question and an answer ("Does it match?"): two speech bubbles, each replays its own line; the words only via Aa */
         const [qL, aL] = p.say;

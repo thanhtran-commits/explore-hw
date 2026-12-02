@@ -407,6 +407,7 @@
   function showUnit(uid) {
     const u = CAT.units.find((x) => x.id === uid);
     if (!u || !u.ready) return showUnits();
+    lastUnit = uid;
     screen("unit");
     try { history.replaceState(null, "", "#unit-" + uid.toLowerCase()); } catch (e) {}
     const scroller = h("div", { class: "nv-scroll" });
@@ -846,9 +847,11 @@
   const stripHtml = (s) => String(s).replace(/<b class=['"]m['"]>/g, '<span class="hl m">').replace(/<b>/g, '<span class="hl">').replace(/<\/b>/g, "</span>");
   /* "He's eating" in a strip's merged chunk → ["He is", "He's"] (the chip row "He is ➜ He's") */
   function contraction(strip) {
-    const m = /<b class=['"]m['"]>\s*(He|She|It|I|You|We|They)('s|'m|'re)\b/.exec(strip || "");
+    const m = /<b class=['"]m['"]>\s*(He|She|It|I|You|We|They)('s|'m|'re|'ve)\b(\s+got\b)?/.exec(strip || "");
     if (!m) return null;
-    return [m[1] + { "'s": " is", "'m": " am", "'re": " are" }[m[2]], m[1] + m[2]];
+    /* before "got" the buddies are has / have (G3: He's got = He has got · I've got = I have got) */
+    const full = m[3] || m[2] === "'ve" ? { "'s": " has", "'ve": " have" }[m[2]] : { "'s": " is", "'m": " am", "'re": " are" }[m[2]];
+    return [m[1] + full, m[1] + m[2]];
   }
 
   /* the bottom column of a scene screen (Watch caption, Explore button / tray) shares the visible frame's edges:
@@ -1198,7 +1201,7 @@
     return box;
   }
   const chunkHtml = (sent, chunk) => { const s = esc(sent), k = s.indexOf(esc(chunk)); return k < 0 ? s : s.slice(0, k) + `<span class="hl">${esc(chunk)}</span>` + s.slice(k + esc(chunk).length); };
-  const fullChunk = (chunk) => chunk.replace(/^(He|She|It)'s/, "$1 is").replace(/^I'm/, "I am").replace(/^(You|We|They)'re/, "$1 are");
+  const fullChunk = (chunk) => chunk.replace(/^(He|She|It)'s got/, "$1 has got").replace(/^(I|You|We|They)'ve got/, "$1 have got").replace(/^(He|She|It)'s/, "$1 is").replace(/^I'm/, "I am").replace(/^(You|We|They)'re/, "$1 are");
   function cards(step, run, qa) {
     const root = h("div", { class: "st st-cards" + (qa ? " qa" : "") });
     const bar = h("i");
@@ -1224,7 +1227,7 @@
         const full = () => { s.innerHTML = chunkHtml(c.full, fullChunk(c.chunk)); };
         const short = () => { s.innerHTML = chunkHtml(c.short, c.chunk); const m = s.querySelector(".hl"); if (m) m.classList.add("m"); };
         /* the full form first, then the buddies merge (He is → He's) */
-        play = async () => { full(); await Audio_.speak(c.full, c.who || "narrator"); if (my !== tok) return; await sleep(200); if (my !== tok) return; short(); await Audio_.speak(c.short, c.who || "narrator"); };
+        play = async () => { full(); await Audio_.speak(c.full, c.who || "narrator"); if (my !== tok || c.short === c.full) return; await sleep(200); if (my !== tok) return; short(); await Audio_.speak(c.short, c.who || "narrator"); };   /* no short form (G1 "He is big.") → said once */
         spk.onclick = () => P0.play(spk, play);
         full();
         lines.append(h("div", { class: "st-line" }, spk, s));
@@ -1353,29 +1356,46 @@
   }
 
   /* ---------- speaking checks used by ANSWER: BE + every food (+ verb), or the short answer ---------- */
-  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/ };
-  const PRON = { he: "He's", she: "She's", i: "I'm" };
+  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, it: /\bit ?'?s\b|\bit is\b|\bits\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/ };
+  const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" };
+  /* adjective words (G1: big, tall…) have no -ing verb: the model sentence uses the full form "He is big." (as the G1 slides) */
+  const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" };
+  /* "got" words (G3 body parts): has / have instead of BE — "He's got two hands." · "I've got two eyes." */
+  const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
+  const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
   /* pool: the verbs this step tells apart (default eating / drinking; H3: wearing / holding via step.verbSet) */
-  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"]) {
+  /* who (G, opt-in by step.whoLine): the right word but another he/she/it → "who", not "Full sentence, please!" (he/she/it mix-ups are the G1/G3 STS error) */
+  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"], who = false) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
-    const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && w.say.some((k) => t.includes(k)); };
+    /* sayRx (G5): regexes the word must match instead of say — "is big" counts, "two big hands" does not.
+     * nearRx: a looser match for the hints only ("big" / "he big" → "Full sentence, please!", not "Look at the picture again") */
+    const has = (t, f) => { const w = L.words[f]; return !(w.reject && w.reject.some((x) => t.includes(x))) && (w.sayRx ? w.sayRx.some((r) => new RegExp(r).test(t)) : w.say.some((k) => t.includes(k))); };
     /* verbs: the -ing words the answer must use (and no other) — "She's drinking ice cream" is the I3/I5 STS Insights error */
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
     const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && pool.filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
-    if (norm.some((t) => BE_RX[subj].test(t) && foods.every((f) => has(t, f)) && verbOk(t))) return "ok";
+    const got = foods.length && foods.every((f) => L.words[f].verb === "got");
+    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
+    if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
     if (verbs && norm.some((t) => foods.every((f) => has(t, f)) && !verbOk(t))) return "verb";
-    if (norm.some((t) => foods.every((f) => has(t, f)))) return "be";
+    const near = (t, f) => (L.words[f].nearRx ? L.words[f].nearRx.some((r) => new RegExp(r).test(t)) : has(t, f));
+    const other = (t) => ["he", "she", "it"].filter((p) => p !== subj).some((p) => (got ? HAS_RX[p].test(t) && /\bgot\b/.test(t) : BE_RX[p].test(t)));
+    if (who && subj !== "i" && norm.some((t) => !subjOk(t) && other(t) && foods.every((f) => has(t, f)))) return "who";
+    if (norm.some((t) => foods.every((f) => near(t, f)))) return "be";
     if (norm.some((t) => foods.some((f) => has(t, f)))) return "more";
     return "food";
   }
-  /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there */
-  function judgeShort(alts, it) {
-    const yes = it.short.startsWith("Yes");
+  /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there.
+   * G5: the verb comes from the model short answer — "Yes, it has." / "No, he hasn't." (Has … got?) check has / hasn't the same way */
+  const auxOf = (it) => (/\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is");
+  /* sNot (G, opt-in by step.sNot): "No, she's not." is right too (is only — "No, he's not" is no answer to "Has he got…?") */
+  function judgeShort(alts, it, sNot = false) {
+    const yes = it.short.startsWith("Yes"), aux = auxOf(it);
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     const yn = (t) => (yes ? /\b(yes|yeah|yep)\b/ : /\b(no|nope)\b/).test(t);
-    const tail = (t) => yes ? new RegExp("\\b" + it.s + " is\\b").test(t)   /* "Yes, she's" is the STS Insights error → not accepted */ && !/isn'?t|is not/.test(t)
-                            : new RegExp("\\b" + it.s + " (isn'?t|is not|isnt)\\b|\\bisn'?t\\b").test(t);
-    if (norm.some((t) => yn(t) && tail(t))) return "ok";
+    const tail = (t) => yes ? new RegExp("\\b" + it.s + " " + aux + "\\b").test(t)   /* "Yes, she's" is the STS Insights error → not accepted */ && !new RegExp(aux + "n'?t|" + aux + " not").test(t)
+                            : new RegExp("\\b" + it.s + " (" + aux + "n'?t|" + aux + " not|" + aux + "nt)\\b|\\b" + aux + "n'?t\\b").test(t);
+    const notS = (t) => sNot && !yes && aux === "is" && new RegExp("\\b(" + it.s + " ?'?s|" + it.s + "s" + (it.s === "he" ? "|his" : "") + ") not\\b").test(t);
+    if (norm.some((t) => yn(t) && (tail(t) || notS(t)))) return "ok";
     if (norm.some(yn)) return "short";
     return "yn";
   }
@@ -1770,7 +1790,7 @@
     let board = null, token = null, pawnAt = 0;
     if (step.board) {
       board = h("div", { class: "px-board", "aria-label": "Race home" });
-      for (let k = 0; k <= step.items.length; k++) board.append(h("span", { class: k === step.items.length ? "home" : "" }, k === step.items.length ? "🏠" : String(k + 1)));
+      for (let k = 0; k <= step.items.length; k++) board.append(h("span", { class: k === step.items.length ? "home" : "" }, k === step.items.length ? step.home || "🏠" : String(k + 1)));
       token = h("img", { class: "px-token", src: ver("assets/common/kim/kim-head-cheer.webp"), alt: "" });
       board.firstChild.append(token);
       head.append(board);
@@ -1783,12 +1803,13 @@
       pawnAt = Math.min(pawnAt + 1, step.items.length); board.children[pawnAt].append(token);
       token.animate([{ transform: "translate(-50%,-14px) scale(1.2)" }, { transform: "translate(-50%,0)" }], { duration: 400 });
     };
-    const items = shuffle(step.items).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
+    /* keepOrder (G5 Zoom out): the items come in pairs (close-up → the whole picture), so they are not shuffled */
+    const items = (step.keepOrder ? step.items.slice() : shuffle(step.items)).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
     const join = (fs) => fs.map((f) => L.words[f].label).join(" and ");
-    const vOf = (f) => L.words[f].verb || "eating";
+    const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");   /* adj: "He is big." — no verb */
     /* parts: one sentence per verb — "She's eating rice. She's drinking milk." (same verb → one sentence with "and") */
     const partsOf = (it) => it.parts || [{ verb: it.verb || vOf(it.foods[0]), foods: it.foods }];
-    const model = (it) => it.short ? it.short : partsOf(it).map((p) => `${PRON[it.s]} ${p.verb} ${join(p.foods)}.`).join(" ");
+    const model = (it) => it.short ? it.short : partsOf(it).map((p) => p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`).join(" ");
     function paintPic(it) {
       pic.innerHTML = "";
       if (it.plate) {
@@ -1804,13 +1825,17 @@
       paint: (it, tk, live) => { paintPic(it); if (live) pic.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 300 }); },
       ask: (it) => Audio_.speak(it.q, "kim"),
       judge: (alts, it) => {
-        const verbs = step.checkVerb ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
-        const v = it.short ? judgeShort(alts, it) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet);
+        /* a short answer has no foods → no verb to check (H5 Let's Play Cards mixes short answers with checkVerb: crashed before) */
+        const verbs = step.checkVerb && !it.short ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
+        const whoLine = it.whoLine || step.whoLine;   /* per item (G5: the robot) or per step */
+        let v = it.short ? judgeShort(alts, it, step.sNot) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet, !!whoLine);
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet) === "ok")) return true;
-        return v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} is!` : `Say: No, ${it.s} isn't!`)
-          : v === "be" ? `Full sentence, please! ${PRON[it.s]} ${partsOf(it)[0].verb}…`
+        if (whoLine && v !== "who" && !it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet, true) === "who")) v = "who";   /* "She is young" for Kai (young = alsoOk) */
+        const pv = it.short ? "" : partsOf(it)[0].verb;   /* got (G3+) · an -ing verb (I, H) · none = an adjective (G1) */
+        return v === "who" ? whoLine : v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
+          : v === "be" ? (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : (step.foodLine || "Look at the picture again. Try again!");
       },
       model, playModel: (it) => Audio_.speak(model(it), "narrator"),
@@ -1949,6 +1974,7 @@
   async function showUnitPage(uid, o = {}) {
     const u = CAT.units.find((x) => x.id === uid);
     if (!u || !u.street) return showPassport();
+    lastUnit = uid;
     screen("street");
     try { history.replaceState(null, "", "#passport-" + uid.toLowerCase()); } catch (e) {}
     const run = runId, S = u.street, ls = u.lessons || [];
@@ -2101,9 +2127,13 @@
   }
 
   /* ---- teachers / testers: fill fake progress (☰ menu; #reward-test). mode: "almost" = L1–L4 done, L5 one step short · "all" · "clear" ---- */
-  async function demoProgress(mode) {
-    const u = CAT.units.find((x) => x.street && x.ready);
+  let lastUnit = null;   /* the unit the learner / teacher was last in (unit path, its passport page or one of its lessons) */
+  const demoUnit = (uid) => { const ok = (x) => x && x.street && x.ready; const by = (id) => CAT.units.find((x) => x.id === id);
+    return [by(uid), by(lastUnit)].find(ok) || CAT.units.find(ok); };
+  async function demoProgress(mode, uid) {
+    const u = demoUnit(uid);
     if (!u) return;
+    lastUnit = u.id;   /* the menu after #reward-test-<u> names the unit just filled */
     try { localStorage.removeItem(Rewards.key); } catch (e) {}
     Rewards.d = null; Rewards.load();
     const PCT = [[95, 80, 60], [92, 96, 75], [65, 90, 93], [85, 72, 98], [94, 88, 91]];
@@ -2136,6 +2166,7 @@
   async function openLesson(lid, stepId) {
     const meta = lessonMeta(lid);
     if (!meta || !meta.ready) return showUnits();
+    lastUnit = meta.unit.id;
     pickLater.delete(lid);   /* a skipped reward pick is offered again on this visit */
     if (L.id !== lid) {
       const p = await packOf(lid);
@@ -2191,7 +2222,8 @@
     if (hsh === "passport") return showPassport();
     const pp = hsh.match(/^passport-([a-j])$/);
     if (pp) return showUnitPage(pp[1].toUpperCase(), { back: showPassport });
-    if (hsh === "reward-test") return demoProgress("almost").then(showPassport);
+    const rt = hsh.match(/^reward-test(?:-([a-j]))?$/);
+    if (rt) return demoProgress("almost", rt[1] && rt[1].toUpperCase()).then(showPassport);
     showUnits();
   }
 
@@ -2212,7 +2244,8 @@
       m.append(h("button", { type: "button", onclick: () => { try { localStorage.removeItem(Store.key); } catch (e) {} Results.data = {}; close(); showMap(); } }, "↺ Xoá kết quả & làm lại từ đầu"));
       m.append(h("button", { type: "button", onclick: () => { close(); showVoices(); } }, "🎧 Nghe audio (GV)"));
     }
-    m.append(h("small", {}, "Thử phần thưởng (GV): điền tiến độ giả cho Unit I."),
+    const du = demoUnit();
+    if (du) m.append(h("small", {}, `Thử phần thưởng (GV): điền tiến độ giả cho Unit ${du.id} · ${du.title}. Muốn unit khác: mở unit đó trước.`),
       h("button", { type: "button", onclick: demo("almost") }, "🧪 Demo: L1–L4 xong, L5 còn bước cuối"),
       h("button", { type: "button", onclick: demo("all") }, "🧪 Demo: xong cả 5 lesson (có logo)"),
       h("button", { type: "button", onclick: demo("clear") }, "🧪 Demo: xoá hết tiến độ & phần thưởng"));

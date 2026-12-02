@@ -187,6 +187,8 @@ button.px-card:active{transform:translateY(2px)}
 /* -- 7. choose: word → pictures (P4) · picture + sentence → ✓ ✗ (P5) · picture → words / sentences · picture + sound → pictures -- */
 .px-word-chip{font-size:max(34px,calc(42 * var(--u)));padding:calc(10 * var(--u)) calc(30 * var(--u));border-radius:16px}
 .px-word-chip.long{font-size:max(28px,calc(34 * var(--u)))}
+/* a sentence or two (G2 / G4 / G5 "He is short. He is old."): smaller, one line each, wraps on a phone */
+.px-word-chip.sent{font-size:max(22px,calc(30 * var(--u)));line-height:1.3;text-align:left;white-space:normal;min-width:0;padding:calc(10 * var(--u)) calc(22 * var(--u))}
 /* a sound + ✓ ✗ only (no picture): the pair right under the bar, the marks under it (top-anchored, v5) */
 .px-main[data-lay="marks"]:not(:has(.px-pic)){gap:calc(32 * var(--u))}
 .px-main[data-lay="marks"]:not(:has(.px-pic)) .px-bubble{padding:calc(14 * var(--u)) calc(30 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u))}
@@ -355,6 +357,8 @@ button.px-card:active{transform:translateY(2px)}
 .px-board > span{position:relative;width:max(34px,calc(40 * var(--u)));height:max(34px,calc(40 * var(--u)));border-radius:12px;border:1.5px solid var(--line);background:#fff;
   display:grid;place-items:center;font-weight:800;font-size:max(14px,calc(16 * var(--u)));color:#b5bcc4;transition:background .3s}
 .px-board > span.on{background:var(--gold);border-color:var(--gold-d);color:#fff}
+/* G5: a longer board (8 squares + 🎂) shrinks to fit a phone instead of running off the screen */
+.px-board{max-width:100%}.px-board > span{flex:0 1 auto;min-width:0}
 .px-board > span.home{font-size:max(18px,calc(22 * var(--u)))}
 .px-token{position:absolute;left:50%;bottom:calc(100% + 2px);width:max(28px,calc(32 * var(--u)));height:max(28px,calc(32 * var(--u)));transform:translateX(-50%);
   border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(36,41,56,.25);object-fit:cover}
@@ -445,6 +449,7 @@ button.px-card:active{transform:translateY(2px)}
   .px-spk.xl{width:96px;height:90px}
   .px-word-chip{font-size:30px}
   .px-word-chip.long{font-size:24px;padding-left:16px;padding-right:16px}
+  .px-word-chip.sent{font-size:22px}
   .px-sent{font-size:20px}
   .px.has-btn .px-foot{padding:6px 0 10px}
   .px-btn{height:48px}
@@ -592,6 +597,8 @@ button.px-card:active{transform:translateY(2px)}
 .st-counter.watch .st-cfood.sel .lbl{background:var(--blue);color:#fff}
 .st-counter.watch .st-cfood.sel img{animation:stBounce .5s ease}
 .st-counter.tight{--fw:22cqw}
+/* 11-25: in the narrowed row the columns share the ROW's width (22cqw on the template resolved against the canvas → the 3rd/4th card fell off an upright screen) */
+.st-counter.tight{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));justify-items:center}
 /* a scene without a cart (I5's sky): the one word's picture + label stand on the part Kim looks at, no ring */
 .st-counter.solo{bottom:7%}
 .st-counter.solo{--fw:62cqw;--n:1}

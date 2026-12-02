@@ -1,0 +1,114 @@
+{
+  "unit": "G",
+  "note": "Unit G (Looks) rewards: 20 friendly monster guests (4 per lesson; each shows a look / body word in unit language — SoT §11 rules: beautiful only for people, numbers only a / two, hair without numbers or big/small), the party room with 5 spots (street) and the logo — run with tools/image-pipeline.js (Thanh 2026-11-30 'Duyệt, quái vật'; prompts proofed by an independent QA agent first). Roadmap backgrounds bg-unit, bg-g1…g5 come from the slides, not from here. Build: keep the monsters' relative sizes (small / short must stay small) — one common scale, feet on the same line, no per-item fit.",
+  "style": {
+    "obj": "Style: soft children's-book watercolour with fine brown ink outlines, gentle paper texture and warm soft light — the same painting style as the reference pictures. ONE single subject, centred, the whole subject visible with a clear white margin on every side, filling about 85% of the picture height unless the description above gives another size, standing straight, front view, on a pure flat white background (#FFFFFF). Give white and cream parts clear ink outlines. No ground shadow, no floor, no scenery. No human people. No text, letters, numbers, logos or watermark anywhere.",
+    "monster": "ONE friendly, cute cartoon monster for young children (5–8 years old): big kind eyes, a happy smile, soft rounded shapes, never scary. Copy ONLY the painting style of the reference (watercolour, brown ink lines, soft fur strokes) — not its body, colour, horns, claws or teeth. Rounded fingers and toes, no claws; no pointed or sharp teeth. It stands on its own two feet on the bottom of the subject, facing us, full body. ",
+    "robot": "ONE small friendly toy robot for young children, like the reference robot: cream and teal smooth metal body, rounded shapes, a happy face, never scary. It stands on its own two feet, facing us, full body. ",
+    "bg": "Style: soft children's-book watercolour with fine brown ink outlines, warm light and gentle paper texture — the same painting style as the reference pictures. Absolutely NO people, NO children, NO monsters, NO animals, NO faces. NO text, letters, numbers or logos anywhere: every sign, banner, card and box is blank."
+  },
+  "check": {
+    "obj": [
+      "There is no human person and no human face (a cartoon monster or robot is fine).",
+      "There is no text, letter, number or logo anywhere.",
+      "It is a soft watercolour illustration with ink outlines, like a children's book.",
+      "The background is plain flat white, and nothing touches the edges of the picture (the whole subject is inside the frame with a margin)."
+    ],
+    "monster": [
+      "There is exactly ONE monster (one body), shown full body from head to feet, standing, facing the viewer.",
+      "The monster looks friendly and cute for young children (smiling, soft shapes), not scary.",
+      "The monster has no sharp claws and no pointed or fang-like teeth."
+    ],
+    "robot": [
+      "There is exactly ONE robot, shown full body from head to feet, standing, facing the viewer.",
+      "The robot looks friendly and cute for young children, not scary."
+    ],
+    "bg": [
+      "There is no person, child, monster, animal or face anywhere (look carefully at the edges, windows and the background).",
+      "There is no readable text, letter, number or logo anywhere (blank banners and cards are fine).",
+      "It is a soft watercolour illustration with ink outlines, like a children's book.",
+      "The middle of the picture is fairly open, not crowded."
+    ]
+  },
+  "items": [
+    { "id": "street", "kind": "bg", "aspect": "21:9", "size": "2K", "refs": ["st-street", "g-room"],
+      "prompt": "A very wide, straight-on view of a cosy birthday-party room in BRIGHT DAYTIME, soft pastel watercolour (lighter and brighter than the second reference, which only shows the kind of room): a cream wall with a few balloons, BLANK paper bunting and fairy lights high up, a sunny window on one side, a plain warm light-wood floor across the lower part of the picture. On the floor, FIVE empty round party rugs (soft, round, each a different pastel colour: pink, yellow, mint green, light blue, lilac) in ONE straight row, evenly spaced across the whole width, all the same size, with nothing on them; the rug centres sit exactly where the five platforms are in the first reference. No other rug or carpet on the floor.",
+      "shows": "a bright wide party room with five empty round rugs in one row on the floor, no people",
+      "extraCheck": ["There are exactly five round rugs on the floor, in one row, evenly spaced, empty, and no other rug or carpet."] },
+    { "id": "logo", "kind": "obj", "aspect": "1:1", "size": "1K", "refs": ["st-logo", "g-momo"],
+      "prompt": "A round badge emblem in the same design as the first reference: a thick lilac-purple (#9B7BD1) outer ring, a cream inner circle, and a BLANK cream ribbon banner across the lower part of the badge (the ribbon is empty — no words). In the centre above the ribbon: the smiling head and shoulders of a cute fluffy purple monster in the painting style of the second reference, with a small soft closed smile (no teeth showing, no horns, no claws), wearing a small striped party hat, with two balloons beside it, painted in watercolour.",
+      "shows": "a round lilac badge with a smiling purple monster in a party hat and an empty ribbon" },
+
+    { "id": "m-tall", "kind": "monster", "lesson": "G1", "refs": ["g-momo"],
+      "prompt": "A TALL, slim mint-green monster: a tall body and a long neck, normal legs, two small round horns, smiling. Size: about 92% of the picture height and only about 35% of its width — clearly much taller than wide.",
+      "shows": "one tall, slim green monster with a long neck",
+      "extraCheck": ["The monster is tall and slim: much taller than it is wide."] },
+    { "id": "m-small", "kind": "monster", "lesson": "G1", "refs": ["g-momo"],
+      "prompt": "A SMALL round pink monster, like a little ball with short stubby legs and little arms, one curl of hair on top, smiling. Size: draw it small — only about 40% of the picture height and 35% of its width, centred low in the picture (its feet near the bottom margin), with lots of white space above and around it.",
+      "shows": "one little round pink monster, drawn small",
+      "extraCheck": ["The monster fills only about 40% of the picture height (it looks small)."] },
+    { "id": "m-big", "kind": "monster", "lesson": "G1", "refs": ["g-momo"],
+      "prompt": "A BIG, round and fluffy sky-blue monster: a big round body, short legs, big soft arms, a big happy smile — big and strong. Size: as big as possible while keeping the white margin: about 92% of the picture height and 85% of its width.",
+      "shows": "one big, round, fluffy blue monster",
+      "extraCheck": ["The monster is big: it fills most of the picture height and width."] },
+    { "id": "m-short", "kind": "monster", "lesson": "G1", "refs": ["g-momo"],
+      "prompt": "A SHORT orange monster: a normal-width body on very short legs, two little ears on top, smiling. Size: it is low — only about 50% of the picture height, normal width, its feet near the bottom margin, white space above it.",
+      "shows": "one short orange monster with very short legs",
+      "extraCheck": ["The monster is low: it fills only about half of the picture height."] },
+
+    { "id": "m-old", "kind": "monster", "lesson": "G2", "refs": ["g-momo"],
+      "prompt": "An OLD, kind grandpa monster: soft grey-blue fur, a long white beard and white bushy eyebrows (with clear ink outlines), little round glasses, leaning on a small wooden walking stick, a warm closed smile.",
+      "shows": "one old grandpa monster with a white beard, glasses and a walking stick" },
+    { "id": "m-young", "kind": "monster", "lesson": "G2", "refs": ["g-momo"],
+      "prompt": "A YOUNG baby monster: soft butter-yellow fur, a round baby face with big eyes, a little bib, a happy open smile with no teeth, chubby little arms and legs.",
+      "shows": "one young baby monster with a bib" },
+    { "id": "m-flower", "kind": "monster", "lesson": "G2", "refs": ["g-momo"],
+      "prompt": "A sweet rose-pink monster with long eyelashes, sparkly eyes, a crown of little pink and white flowers on its head (with clear ink outlines), a soft fluffy tail, a gentle smile.",
+      "shows": "one pink monster with a flower crown" },
+    { "id": "m-silly", "kind": "monster", "lesson": "G2", "refs": ["g-momo"],
+      "prompt": "A funny-looking lumpy olive-green monster: bumpy skin with a few round spots, one wobbly round horn, messy tufts of hair, two little round buck teeth in a big friendly grin — silly and lovable, never gross.",
+      "shows": "one funny, lumpy, spotty green monster with a big friendly grin" },
+
+    { "id": "m-eyes", "kind": "monster", "lesson": "G3", "refs": ["g-momo"],
+      "prompt": "A round turquoise monster with TWO VERY BIG round eyes (exactly two eyes, each eye as big as a quarter of its face), little antennae, smiling.",
+      "shows": "one turquoise monster with two very big eyes",
+      "extraCheck": ["The monster has exactly two eyes, and they are very big."] },
+    { "id": "m-ears", "kind": "monster", "lesson": "G3", "refs": ["g-momo"],
+      "prompt": "A peach-coloured monster with two VERY BIG round ears, much bigger than its head, like big soft fans, smiling.",
+      "shows": "one peach monster with two very big ears" },
+    { "id": "m-head", "kind": "monster", "lesson": "G3", "refs": ["g-momo"],
+      "prompt": "A friendly red monster with a VERY BIG round head (the head is bigger than its body) on a little body with short arms and legs, smiling.",
+      "shows": "one red monster with a very big head on a little body" },
+    { "id": "m-hair", "kind": "monster", "lesson": "G3", "refs": ["g-momo"],
+      "prompt": "A cream-white monster with clear ink outlines and wavy rainbow-coloured hair falling down its back to its knees; its smiling face, both arms and both feet are clearly visible.",
+      "shows": "one monster with wavy rainbow hair" },
+
+    { "id": "m-oneeye", "kind": "monster", "lesson": "G4", "refs": ["g-momo"],
+      "prompt": "A cute, round, fluffy lime-green monster like a soft toy. Its face has a single big, round, friendly eye in the centre with long eyelashes, rosy cheeks and a small closed smile. Two little arms and two short legs.",
+      "shows": "one green monster with exactly one big eye",
+      "extraCheck": ["The monster has only one eye."] },
+    { "id": "m-feet", "kind": "monster", "lesson": "G4", "refs": ["g-momo"],
+      "prompt": "A purple-blue monster with two VERY BIG feet, much bigger than its body, short legs, little arms, smiling and standing proudly on its big feet.",
+      "shows": "one monster with two very big feet" },
+    { "id": "m-mouth", "kind": "monster", "lesson": "G4", "refs": ["g-momo"],
+      "prompt": "A round coral-pink monster with a VERY BIG mouth: a big open happy smile (half of its face) with a pink tongue and only two small round front teeth, little eyes, little arms and legs.",
+      "shows": "one monster with a very big smiling mouth" },
+    { "id": "m-nose", "kind": "monster", "lesson": "G4", "refs": ["g-momo"],
+      "prompt": "A sandy-brown fluffy monster with a VERY BIG round nose like a soft potato, little eyes, a closed smile under the nose.",
+      "shows": "one fluffy monster with a very big nose" },
+
+    { "id": "m-heads", "kind": "monster", "lesson": "G5", "refs": ["g-momo"],
+      "prompt": "A friendly two-headed monster: ONE round warm yellow-green body with TWO heads side by side on it (exactly two heads), both heads smiling, one head with a little bow, two arms, two legs.",
+      "shows": "one monster with one body and exactly two heads",
+      "extraCheck": ["It is one monster with one body and exactly two heads."] },
+    { "id": "m-arms", "kind": "monster", "lesson": "G5", "refs": ["g-momo"],
+      "prompt": "A yellow-and-orange striped monster with two VERY BIG, strong arms (much bigger than its legs), a round body, little legs, smiling and lifting both arms like a strongman.",
+      "shows": "one striped monster with two very big arms" },
+    { "id": "m-hands", "kind": "monster", "lesson": "G5", "refs": ["g-momo"],
+      "prompt": "A golden-yellow monster with two VERY BIG hands (each hand bigger than its head, rounded fingers), waving hello with both hands, smiling.",
+      "shows": "one monster with two very big waving hands" },
+    { "id": "m-robot", "kind": "robot", "lesson": "G5", "refs": ["g-robot"],
+      "prompt": "Like the reference robot: a big round head with two big round eyes and a smiling mouth (it's got a big head), little round orange ears, two arms and two legs, a short antenna on top.",
+      "shows": "one friendly cream-and-teal robot with a big round head" }
+  ]
+}
