@@ -1050,7 +1050,9 @@
     const root = h("div", { class: "st st-explore" });
     main.append(root);
     const cam = camera(root);
-    const heard = new Set(), all = Object.keys(L.words), visited = new Set();
+    /* the words of the carts only (F2 also keeps sorting cards / gap words in L.words) — same list as before when every word is on a cart */
+    const onCart = new Set(L.street.carts.flatMap((c) => c.foods));
+    const heard = new Set(), all = Object.keys(L.words).filter((w) => onCart.has(w)), visited = new Set();
     const total = all.length;
     /* bar: icons of the words heard (empty dots for the rest), ≤ 6 per row; tap → every word */
     const cols = total <= 6 ? total : Math.ceil(total / 2);
@@ -1356,16 +1358,25 @@
   }
 
   /* ---------- speaking checks used by ANSWER: BE + every food (+ verb), or the short answer ---------- */
-  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, it: /\bit ?'?s\b|\bit is\b|\bits\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/ };
-  const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm" };
+  /* they / we / you + are (F1+): speech recognition often writes "they're" as "there're" / "there are" and "we're" as "were" */
+  const BE_RX = { he: /\bhe ?'?s\b|\bhe is\b|\bhis\b|\bhes\b/, she: /\bshe ?'?s\b|\bshe is\b|\bshes\b/, it: /\bit ?'?s\b|\bit is\b|\bits\b/, i: /\bi ?'?m\b|\bi am\b|\bim\b|\bam\b/,
+    they: /\bthey ?'?re\b|\bthey are\b|\btheyre\b|\bthere are\b|\bthere ?'?re\b/, we: /\bwe ?'?re\b|\bwe are\b|\bwere\b/, you: /\byou ?'?re\b|\byou are\b|\byoure\b|\byour\b/ };
+  const PRON = { he: "He's", she: "She's", it: "It's", i: "I'm", they: "They're", we: "We're", you: "You're" };
   /* adjective words (G1: big, tall…) have no -ing verb: the model sentence uses the full form "He is big." (as the G1 slides) */
-  const FULL = { he: "He is", she: "She is", it: "It is", i: "I am" };
+  const FULL = { he: "He is", she: "She is", it: "It is", i: "I am", they: "They are", we: "We are", you: "You are" };
   /* "got" words (G3 body parts): has / have instead of BE — "He's got two hands." · "I've got two eyes." */
   const HAS_RX = { he: /\bhe ?'?s\b|\bhe has\b|\bhes\b|\bhis\b/, she: /\bshe ?'?s\b|\bshe has\b|\bshes\b/, it: /\bit ?'?s\b|\bit has\b|\bits\b/, i: /\bi ?'?ve\b|\bi have\b|\bive\b/ };
   const PRON_GOT = { he: "He's", she: "She's", it: "It's", i: "I've" };
   /* pool: the verbs this step tells apart (default eating / drinking; H3: wearing / holding via step.verbSet) */
   /* who (G, opt-in by step.whoLine): the right word but another he/she/it → "who", not "Full sentence, please!" (he/she/it mix-ups are the G1/G3 STS error) */
-  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"], who = false) {
+  /* F5 Look and tell (step.polarity): a ticked word → "He is tired." · a crossed word → "He isn't happy." (item.neg).
+   * Only steps with polarity check it: a positive answer must have no not / isn't / aren't, a negative one needs pronoun + isn't / aren't / is not / 's not */
+  const NEG_RX = { he: /\bhe (isn'?t|is not|isnt)\b|\bhe ?'?s not\b|\bhes not\b|\bhis not\b/, she: /\bshe (isn'?t|is not|isnt)\b|\bshe ?'?s not\b|\bshes not\b/,
+    it: /\bit (isn'?t|is not|isnt)\b|\bit ?'?s not\b|\bits not\b/, i: /\bi ?'?m not\b|\bi am not\b|\bim not\b/,
+    they: /\b(they|there) (aren'?t|are not|arent)\b|\b(they|there) ?'?re not\b|\btheyre not\b/, we: /\bwe (aren'?t|are not|arent)\b|\bwe ?'?re not\b/, you: /\byou (aren'?t|are not|arent)\b|\byou ?'?re not\b/ };
+  const NOT_RX = /\b(not|isn'?t|aren'?t|isnt|arent)\b/;
+  /* neg: undefined = no polarity check (every lesson before F5) · true / false = the answer must be negative / positive (else "polar") */
+  function judgeSentence(alts, subj, foods, verbs, pool = ["eating", "drinking"], who = false, neg) {
     const norm = alts.map((t) => " " + t.toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' ]/g, " ") + " ");
     /* sayRx (G5): regexes the word must match instead of say — "is big" counts, "two big hands" does not.
      * nearRx: a looser match for the hints only ("big" / "he big" → "Full sentence, please!", not "Look at the picture again") */
@@ -1374,8 +1385,9 @@
     const vx = (v) => new RegExp("\\b" + v.slice(0, -3));   /* word start, so "meat" doesn't count as "eat" */
     const verbOk = (t) => !verbs || (verbs.every((v) => vx(v).test(t)) && pool.filter((v) => !verbs.includes(v)).every((v) => !vx(v).test(t)));
     const got = foods.length && foods.every((f) => L.words[f].verb === "got");
-    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : BE_RX[subj].test(t));
+    const subjOk = (t) => (got ? HAS_RX[subj].test(t) && /\bgot\b/.test(t) : neg ? NEG_RX[subj].test(t) : BE_RX[subj].test(t) && (neg === undefined || !NOT_RX.test(t)));
     if (norm.some((t) => subjOk(t) && foods.every((f) => has(t, f)) && (got || verbOk(t)))) return "ok";
+    if (neg !== undefined && norm.some((t) => (BE_RX[subj].test(t) || NEG_RX[subj].test(t)) && foods.every((f) => has(t, f)))) return "polar";
     if (verbs && norm.some((t) => foods.every((f) => has(t, f)) && !verbOk(t))) return "verb";
     const near = (t, f) => (L.words[f].nearRx ? L.words[f].nearRx.some((r) => new RegExp(r).test(t)) : has(t, f));
     const other = (t) => ["he", "she", "it"].filter((p) => p !== subj).some((p) => (got ? HAS_RX[p].test(t) && /\bgot\b/.test(t) : BE_RX[p].test(t)));
@@ -1386,7 +1398,7 @@
   }
   /* short answers: "Yes, she is." / "No, he isn't." — Yes/No must match, and the pronoun + is/isn't must be there.
    * G5: the verb comes from the model short answer — "Yes, it has." / "No, he hasn't." (Has … got?) check has / hasn't the same way */
-  const auxOf = (it) => (/\bhas(n'?t)?\b/i.test(it.short) ? "has" : "is");
+  const auxOf = (it) => (/\bhas(n'?t)?\b/i.test(it.short) ? "has" : /\bare(n'?t)?\b/i.test(it.short) ? "are" : "is");   /* F5: "Yes, they are." / "No, they aren't." */
   /* sNot (G, opt-in by step.sNot): "No, she's not." is right too (is only — "No, he's not" is no answer to "Has he got…?") */
   function judgeShort(alts, it, sNot = false) {
     const yes = it.short.startsWith("Yes"), aux = auxOf(it);
@@ -1410,7 +1422,7 @@
     P.aa(step.instruction || step.intro);
     function optionsFor(t) {
       const set = [t, L.confusable[t]];
-      const rest = shuffle(Object.keys(L.words).filter((w) => !set.includes(w)));
+      const rest = shuffle((step.pool || Object.keys(L.words)).filter((w) => !set.includes(w)));   /* pool (F3): only the 9 feelings, not the family words */
       while (set.length < step.options) set.push(rest.pop());
       return shuffle(set);
     }
@@ -1510,7 +1522,8 @@
       if (r >= rounds.length) { const score = res.filter(Boolean).length; Results.put(step.id, { firstTry: score, total: rounds.length }); return P.finish(score, rounds.length, score >= rounds.length - 1 ? "Super listening!" : "Good job!"); }
       P.progress(r, rounds.length); wrong = 0;
       const it = rounds[r];
-      tag.textContent = it.name; tag.animate([{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300 });
+      /* hideName (F1 Photo Hunt): the tag IS the answer word ("mother") → "?" until the child finds the person */
+      tag.textContent = step.hideName ? "?" : it.name; tag.animate([{ transform: "scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300 });
       Object.values(kidEls).forEach((b) => b.classList.remove("px-hint"));
       await intro; if (!alive(run)) return;
       locked = false; P.play(spk, sayIt);
@@ -1806,10 +1819,12 @@
     /* keepOrder (G5 Zoom out): the items come in pairs (close-up → the whole picture), so they are not shuffled */
     const items = (step.keepOrder ? step.items.slice() : shuffle(step.items)).map((it) => Object.assign({}, it, { foods: it.foods || it.plate || (it.parts ? it.parts.flatMap((p) => p.foods) : []) }));
     const join = (fs) => fs.map((f) => L.words[f].label).join(" and ");
-    const vOf = (f) => (L.words[f].adj ? "" : L.words[f].verb || "eating");   /* adj: "He is big." — no verb */
+    const vOf = (f) => (L.words[f].adj || L.words[f].be ? "" : L.words[f].verb || "eating");   /* adj / be: "He is big." · "He is Ben's dad." — no verb */
     /* parts: one sentence per verb — "She's eating rice. She's drinking milk." (same verb → one sentence with "and") */
-    const partsOf = (it) => it.parts || [{ verb: it.verb || vOf(it.foods[0]), foods: it.foods }];
-    const model = (it) => it.short ? it.short : partsOf(it).map((p) => p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : `${FULL[it.s]} ${join(p.foods)}.`).join(" ");
+    /* F1+: no foods = just the pronoun + BE chunk ("He is" · "They are"); owner: "He is Eva's dad."; model: the whole model sentence when the default would not fit */
+    const partsOf = (it) => it.parts || [{ verb: it.verb != null ? it.verb : it.foods.length ? vOf(it.foods[0]) : "", foods: it.foods }];
+    const own = (it, fs) => (it.owner ? it.owner + " " : "") + join(fs);
+    const model = (it) => it.model ? it.model : it.short ? it.short : partsOf(it).map((p) => p.verb === "got" ? `${PRON_GOT[it.s]} got ${join(p.foods)}.` : p.verb ? `${PRON[it.s]} ${p.verb} ${join(p.foods)}.` : p.foods.length ? `${FULL[it.s]} ${own(it, p.foods)}.` : `${FULL[it.s]}!`).join(" ");
     function paintPic(it) {
       pic.innerHTML = "";
       if (it.plate) {
@@ -1828,14 +1843,15 @@
         /* a short answer has no foods → no verb to check (H5 Let's Play Cards mixes short answers with checkVerb: crashed before) */
         const verbs = step.checkVerb && !it.short ? [...new Set(partsOf(it).map((p) => p.verb))] : null;
         const whoLine = it.whoLine || step.whoLine;   /* per item (G5: the robot) or per step */
-        let v = it.short ? judgeShort(alts, it, step.sNot) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet, !!whoLine);
+        let v = it.short ? judgeShort(alts, it, step.sNot) : judgeSentence(alts, it.s, it.foods, verbs, step.verbSet, !!whoLine, step.polarity ? !!it.neg : undefined);
         if (v === "ok") return true;
         /* alsoOk: other things in the picture that are right too (H1: "He's wearing a T-shirt" when the model says trousers) */
         if (!it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet) === "ok")) return true;
         if (whoLine && v !== "who" && !it.short && it.alsoOk && it.alsoOk.some((f) => judgeSentence(alts, it.s, [f], verbs, step.verbSet, true) === "who")) v = "who";   /* "She is young" for Kai (young = alsoOk) */
         const pv = it.short ? "" : partsOf(it)[0].verb;   /* got (G3+) · an -ing verb (I, H) · none = an adjective (G1) */
+        if (v === "polar") return it.neg ? step.negLine : step.posLine;   /* F5: the tick / the red line tells which */
         return v === "who" ? whoLine : v === "verb" ? (step.verbLine || "Eating or drinking? Try again!") : v === "yn" ? "Yes or no? Look again!" : v === "short" ? (it.short.startsWith("Yes") ? `Say: Yes, ${it.s} ${auxOf(it)}!` : `Say: No, ${it.s} ${auxOf(it)}n't!`)
-          : v === "be" ? (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
+          : v === "be" ? (step.beLine || it.beLine) ? (it.beLine || step.beLine) : (pv === "got" ? `Full sentence, please! ${PRON_GOT[it.s]} got…` : pv ? `Full sentence, please! ${PRON[it.s]} ${pv}…` : `Full sentence, please! ${FULL[it.s]}…`)
           : v === "more" ? (step.moreLine || "Good! Say all the food on the plate!") : (step.foodLine || "Look at the picture again. Try again!");
       },
       model, playModel: (it) => Audio_.speak(model(it), "narrator"),

@@ -345,7 +345,7 @@
     const card = h("div", { class: "px-obj sortpic" }, pic);
     const left = h("div", { class: "px-left" });
     const trayEls = {};
-    const traysEl = h("div", { class: "px-trays" });
+    const traysEl = h("div", { class: "px-trays" + (step.trays.length === 4 ? " n4" : "") });   /* 4 trays (F2 man / woman / boy / girl): one row, 2 × 2 on a narrow phone */
     step.trays.forEach((t) => {
       const n = h("span", { class: "px-tcount" }, "");
       const name = h("span", { class: "px-tname" }, step.nameAfter ? "?" : t.label);
@@ -412,7 +412,7 @@
    * Tap a word → it fills the blue gap, the next gap turns blue; tap a filled gap to empty it. CHECK when the page is full.
    */
   TYPES.gaptext = function (step, run) {
-    const P = X.practice(step, { cls: "px-gap" });
+    const P = X.practice(step, { cls: "px-gap" + (step.showPic ? " keep-pic" : "") });   /* showPic (F4 Compare the pictures): the picture IS the task → never hidden */
     const pages = step.pages || [{ img: step.img, text: step.text, line: (step.lines || []).join(" ") }];
     const total = pages.reduce((n, pg) => n + (pg.text.match(/\{[^}]+\}/g) || []).length, 0);
     const res = []; let pg = 0, done = 0, state = null, answered = false;

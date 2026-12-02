@@ -1,5 +1,6 @@
 // Extended audit: node run2.js [lessons|all] [vps comma] [outdir]
 const { chromium } = require('playwright');
+const SILENT_TTS = () => { Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); };   /* audits stay silent (Thanh, 11-26): no speechSynthesis → the engine waits instead of speaking */
 const fs = require('fs');
 const STEPS = require('./steps.json');
 const VPS = { l1440: [1440, 900], phone: [390, 844], tablet: [820, 1180], laptop: [1280, 720], short: [1366, 640], small: [360, 640], land: [844, 390], ipadl: [1180, 820], big: [1512, 982], mac: [1728, 1117] };
@@ -130,6 +131,7 @@ const ALIGN = () => {
     while (k < jobs.length) {
       const j = jobs[k++]; const [w, h] = VPS[j.vp];
       const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: !['laptop', 'short', 'ipadl', 'big', 'mac'].includes(j.vp) });
+      await ctx.addInitScript(SILENT_TTS);   /* browser TTS speaks through macOS: --mute-audio does not stop it */
       const p = await ctx.newPage(); const errs = [];
       p.on('pageerror', e => errs.push('JS ' + e.message.slice(0, 80)));
       try {

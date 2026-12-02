@@ -1,5 +1,6 @@
 // node cap.js <outdir> [vps] [names]
 const {chromium}=require('playwright');const fs=require('fs');
+const SILENT_TTS = () => { Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true }); };   /* audits stay silent (Thanh, 11-26): no speechSynthesis → the engine waits instead of speaking */
 const OUT=process.argv[2];fs.mkdirSync(OUT,{recursive:true});
 const VPS={phone:[390,844],laptop:[1440,900],l1280:[1280,720],small:[360,640],tablet:[820,1180],land:[844,390],ipadl:[1180,820],short:[1366,640],mac:[1728,1117]};
 const vps=(process.argv[3]||'phone,laptop').split(',');
@@ -10,7 +11,7 @@ const only=process.argv[4]?process.argv[4].split(','):null;
 const shots=ALL.filter(s=>!only||only.includes(s[0]));
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required','--mute-audio']});
 for(const v of vps){const [w,h]=VPS[v];let i=0;
- const work=async()=>{while(i<shots.length){const [name,hash,wait]=shots[i++];const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:h>w});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ const work=async()=>{while(i<shots.length){const [name,hash,wait]=shots[i++];const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:h>w});await ctx.addInitScript(SILENT_TTS);const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   await p.goto(`http://127.0.0.1:8766/?c=${name}${v}#${hash}`);await p.waitForTimeout(800);const s=await p.$('button:has-text("START")');if(s)await s.click().catch(()=>{});
   await p.waitForTimeout(wait);
   await p.screenshot({path:`${OUT}/${v}-${name}.png`});if(errs.length)console.log(v,name,'ERR',errs.join(' | ').slice(0,300));await ctx.close();}};

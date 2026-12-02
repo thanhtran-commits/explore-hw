@@ -13,6 +13,7 @@
  */
 (function () {
   const cart = (id, name) => ({ id, img: "assets/unit-i/cart-" + id + ".webp", name });
+  const pet = (id, name) => ({ id, img: "assets/unit-f/pet-" + id + ".webp", name });
   const costume = (id, name) => ({ id, img: "assets/unit-h/costume-" + id + ".webp", name });
   const monster = (id, name) => ({ id, img: "assets/unit-g/monster-" + id + ".webp", name });   /* Unit G: friendly monster guests, each shows a look / body word (unit language: no "beautiful" for it, numbers only a / two) */
   window.CATALOG = {
@@ -23,7 +24,31 @@
       { id: "C", title: "At the farm", nick: "The farm", badge: "🐄" },
       { id: "D", title: "Unit D", badge: "📦" },
       { id: "E", title: "Transportation", nick: "Transport", badge: "🚌" },
-      { id: "F", title: "People around us", nick: "People", badge: "👪" },
+      {
+        /* Unit F (F1 built 2026-11-26, F2 + F3 2026-11-30, F4 + F5 2026-12-01 on branch unit-f). Rewards: pets → "My Pet Park"
+         * (Image Pipeline 12-02, theme approved by Thanh: bg-unit / bg-f5 / street / logo / 20 pets drawn; bg-f1…f4 from the slides). */
+        id: "F", title: "People around us", nick: "Pet Park", badge: "🐾", ready: true,
+        cover: "assets/f1/img/scene-main.webp", bg: "assets/unit-f/bg-unit.webp",
+        logo: { img: "assets/unit-f/logo.webp", text: "PET PARK" },
+        street: { img: "assets/unit-f/street.webp", title: "My Pet Park",
+          spots: [[11.7, 81.6], [31, 81.6], [50, 81.6], [69.2, 81.6], [88.5, 81.6]], cart: { w: 17, base: 2 } },
+        rewardPrompt: "Pick a pet for your park!",
+        rewardButton: "ADD TO MY PARK",
+        rewardGoal: "Fill all 5 spots to get the *Pet Park logo*!",
+        logoSay: "Hooray! You finished People around us!",
+        lessons: [
+          { id: "F1", title: "Family members", skills: ["L", "S"], file: "lessons/f1.js", ready: true, cover: "assets/f1/img/scene-family.webp", bg: "assets/f1/img/scene-room.webp",
+            rewards: [pet("puppy", "Puppy"), pet("kitten", "Kitten"), pet("bunny", "Bunny"), pet("hamster", "Hamster")] },
+          { id: "F2", title: "Read and write: family & people", skills: ["R", "W"], file: "lessons/f2.js", ready: true, cover: "assets/f2/img/party-lila.webp", bg: "assets/f2/img/party-room.webp",
+            rewards: [pet("parrot", "Parrot"), pet("goldfish", "Goldfish"), pet("turtle", "Turtle"), pet("guineapig", "Guinea pig")] },
+          { id: "F3", title: "How are they?", skills: ["L", "S"], file: "lessons/f3.js", ready: true, cover: "assets/f3/img/scene-rooms.webp", bg: "assets/f3/img/scene-mess.webp",
+            rewards: [pet("pony", "Pony"), pet("duckling", "Duckling"), pet("hedgehog", "Hedgehog"), pet("lamb", "Lamb")] },
+          { id: "F4", title: "Read and write: feelings", skills: ["R", "W"], file: "lessons/f4.js", ready: true, cover: "assets/f4/img/p-babies.webp", bg: "assets/unit-f/bg-f4.webp",
+            rewards: [pet("frog", "Frog"), pet("chick", "Chick"), pet("mouse", "Mouse"), pet("lizard", "Lizard")] },
+          { id: "F5", title: "Who? How? Is…?", skills: ["L", "S", "R", "W"], file: "lessons/f5.js", review: true, ready: true, cover: "assets/f5/img/h-babies-tired.webp", bg: "assets/unit-f/bg-f5.webp",
+            rewards: [pet("panda", "Panda"), pet("koala", "Koala"), pet("penguin", "Penguin"), pet("fox", "Fox")] }
+        ]
+      },
       {
         /* Unit G — G1, G2 built 2026-11-24, G3, G4, G5 2026-11-25 on branch unit-g; backgrounds (slides), 20 monster guests, party room + logo (Image Pipeline) 2026-11-30. */
         id: "G", title: "Appearance & body", nick: "Looks", badge: "👀", ready: true,
