@@ -7,8 +7,7 @@
 
 | Mục | Trạng thái |
 |---|---|
-| Site chính `explore-homework.dol.vn` | (2026-11-25) Unit H (H1–H5) + Unit I (I1–I5), giao diện v4+v5 + phần thưởng (dấu chặng, chọn món, con phố / cửa hàng, hộ chiếu) |
-| Nhánh `main` (2026-12-02, **chưa deploy**) | + Unit G (G1–G5, phần thưởng quái vật) + Unit F (F1–F5, phần thưởng My Pet Park), gộp từ `unit-g`, `unit-f`. Deploy: Thanh bấm Deploy trên Dokploy sau khi `main` được push (§4). Chi tiết: SOURCE_OF_TRUTH mốc 10–11 + Changelog 12-02 |
+| Site chính `explore-homework.dol.vn` | (deploy 2026-12-03, `main` 693462e) Unit F (F1–F5, My Pet Park) + Unit G (G1–G5, quái vật) + Unit H (H1–H5) + Unit I (I1–I5), giao diện v4+v5 + phần thưởng (dấu chặng, chọn món, con phố / cửa hàng, hộ chiếu) |
 | `/preview/` | Bản sao để thử giao diện kế tiếp (hiện = trang chính) |
 | Unit H | Map đã chốt (mục 3), slide đã tải về máy, **chưa viết code** |
 
